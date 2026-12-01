@@ -21,7 +21,8 @@ export type BuiltInOAuthProvider =
   | 'gitlab'
   | 'xai'
   | 'devin'
-  | 'meta';
+  | 'meta'
+  | 'copilot';
 
 export interface OAuthStartResponse {
   url: string;
