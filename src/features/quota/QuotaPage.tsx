@@ -144,6 +144,7 @@ export function QuotaPage() {
   const codexQuota = useQuotaStore((state) => state.codexQuota);
   const devinQuota = useQuotaStore((state) => state.devinQuota);
   const kimiQuota = useQuotaStore((state) => state.kimiQuota);
+  const copilotQuota = useQuotaStore((state) => state.copilotQuota);
   const metaQuota = useQuotaStore((state) => state.metaQuota);
   const qoderQuota = useQuotaStore((state) => state.qoderQuota);
   const pluginQuota = useQuotaStore((state) => state.pluginQuota);
@@ -157,6 +158,7 @@ export function QuotaPage() {
         codex: codexQuota,
         devin: devinQuota,
         kimi: kimiQuota,
+        copilot: copilotQuota,
         meta: metaQuota,
         qoder: qoderQuota,
         plugin: pluginQuota,
@@ -168,6 +170,7 @@ export function QuotaPage() {
       codexQuota,
       devinQuota,
       kimiQuota,
+      copilotQuota,
       metaQuota,
       qoderQuota,
       pluginQuota,

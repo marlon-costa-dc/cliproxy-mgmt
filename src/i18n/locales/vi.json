@@ -91,7 +91,8 @@
     "error_not_found": "Không tìm thấy Management API, hãy xác nhận địa chỉ máy chủ trỏ đến backend CLIProxyAPI",
     "error_server": "Backend gặp lỗi khi xử lý yêu cầu quản lý, hãy kiểm tra log máy chủ",
     "error_cors": "Yêu cầu cross-origin bị chặn, vui lòng kiểm tra cấu hình máy chủ",
-    "error_ssl": "Xác minh chứng chỉ SSL/TLS thất bại"
+    "error_ssl": "Xác minh chứng chỉ SSL/TLS thất bại",
+    "error_legacy_backend": "Backend này chấp nhận Management API v0 nhưng không cung cấp v8. Vui lòng nâng cấp CLIProxyAPI lên v8 hoặc mới hơn để sử dụng trang quản lý này."
   },
   "header": {
     "refresh_all": "Làm mới tất cả",
@@ -112,8 +113,8 @@
     "config_management": "Bảng cấu hình",
     "logs": "Trình xem Log",
     "system_info": "Thông tin Trung tâm Quản lý",
-    "usage_statistics": "Thống kê sử dụng",
-    "plugin_store": "Cửa hàng Plugin"
+    "plugin_store": "Cửa hàng Plugin",
+    "usage_statistics": "Thống kê sử dụng"
   },
   "nav_groups": {
     "operate": "Vận hành",
@@ -129,13 +130,13 @@
     "auth_files": "File xác thực & credential",
     "oauth": "Ủy quyền OAuth",
     "routing": "Tầng ưu tiên và chuyển đổi dự phòng",
-    "quota_management": "API key & giới hạn",
+    "quota_management": "Quota credential OAuth",
     "plugins": "Cài đặt, cập nhật & cấu hình",
     "logs": "Truy vết yêu cầu",
     "config_management": "Cấu hình gateway",
     "system_info": "Runtime & chẩn đoán",
-    "usage_statistics": "Lượng yêu cầu và token",
-    "plugin_store": "Khám phá & cài đặt plugin"
+    "plugin_store": "Khám phá & cài đặt plugin",
+    "usage_statistics": "Lượng yêu cầu và token"
   },
   "dashboard": {
     "hero_verdict_good": "Mọi hệ thống ổn định",
@@ -242,7 +243,7 @@
     "manual_refresh_requested": "Đã yêu cầu làm mới credential cho \"{{name}}\"",
     "manual_refresh_failed": "Không thể yêu cầu làm mới credential cho \"{{name}}\": {{message}}",
     "delete_button": "Xóa",
-    "delete_confirm": "Bạn có chắc muốn xóa file",
+    "delete_confirm": "Xóa \"{{name}}\"? Không thể hoàn tác.",
     "delete_all_confirm": "Bạn có chắc muốn xóa tất cả file xác thực? Thao tác này không thể hoàn tác!",
     "delete_filtered_confirm": "Bạn có chắc muốn xóa tất cả file xác thực {{type}}? Thao tác này không thể hoàn tác!",
     "delete_problem_button": "Xóa file có vấn đề",
@@ -414,6 +415,7 @@
     "refresh_all_failed": "Không thể lấy kết quả làm mới hoàn chỉnh: {{message}}. Một số credential có thể đã được làm mới. Vui lòng kiểm tra danh sách trước khi thử lại.",
     "refresh_result_success": "Làm mới thành công",
     "refresh_result_failed": "Làm mới thất bại",
+    "filter_copilot": "GitHub Copilot",
     "filter_meta": "Muse (Meta)",
     "filter_devin": "Devin",
     "weight_tooltip": "Mặc định là 1. Giá trị nhỏ hơn hoặc bằng 0 sẽ loại trừ credential này khỏi điều phối theo trọng số; tối đa 1.000.000. Sau khi nhập giá trị, hãy bật round robin có trọng số để có hiệu lực.",
@@ -435,7 +437,6 @@
     "policy_retry_invalid": "Nhập một số nguyên an toàn không âm, hoặc chọn Kế thừa.",
     "policy_aliases_invalid": "Nhập tên model và bí danh không để trống cho mỗi hàng mới hoặc đã chỉnh sửa.",
     "policy_rules_invalid": "Hoàn thành mỗi quy tắc đã chỉnh sửa với mã trạng thái dương, một hành động và ít nhất một điều kiện khớp không để trống.",
-    "compact_mode_label": "Chế độ thu gọn",
     "filter_qoder": "Qoder"
   },
   "antigravity_subscription": {
@@ -446,10 +447,11 @@
     "plan_ultra_lite": "Ultra Lite"
   },
   "antigravity_quota": {
+    "verify_account": "Hãy xác minh tài khoản để tiếp tục.",
     "title": "Quota Antigravity",
     "empty_title": "Không có File xác thực Antigravity",
     "empty_desc": "Tải lên credential Antigravity để xem quota còn lại.",
-    "idle": "Nhấn vào đây để làm mới quota",
+    "idle": "Kiểm tra quota",
     "loading": "Đang tải quota...",
     "load_failed": "Không thể tải quota: {{message}}",
     "missing_auth_index": "File xác thực thiếu auth_index",
@@ -477,7 +479,7 @@
   "plugin_quota": {
     "empty_title": "Không có File xác thực Plugin",
     "empty_desc": "Kết nối tài khoản plugin để xem quota còn lại.",
-    "idle": "Nhấn vào đây để làm mới quota",
+    "idle": "Kiểm tra quota",
     "loading": "Đang tải quota...",
     "load_failed": "Không thể tải quota: {{message}}",
     "missing_auth_index": "File xác thực thiếu auth_index",
@@ -491,7 +493,7 @@
     "title": "Quota Claude",
     "empty_title": "Không có File OAuth Claude",
     "empty_desc": "Đăng nhập bằng Claude OAuth để xem quota.",
-    "idle": "Nhấn vào đây để làm mới quota",
+    "idle": "Kiểm tra quota",
     "loading": "Đang tải quota...",
     "load_failed": "Không thể tải quota: {{message}}",
     "missing_auth_index": "File xác thực thiếu auth_index",
@@ -525,14 +527,13 @@
     "plan_max": "Max",
     "plan_max5": "Max 5x",
     "plan_max20": "Max 20x",
-    "plan_team": "Team",
-    "extra_usage_user_disabled": "Người dùng đã tắt"
+    "plan_team": "Team"
   },
   "codex_quota": {
     "title": "Quota Codex",
     "empty_title": "Không có File xác thực Codex",
     "empty_desc": "Tải lên credential Codex để xem quota.",
-    "idle": "Nhấn vào đây để làm mới quota",
+    "idle": "Kiểm tra quota",
     "loading": "Đang tải quota...",
     "load_failed": "Không thể tải quota: {{message}}",
     "missing_auth_index": "File xác thực thiếu auth_index",
@@ -609,7 +610,7 @@
     "title": "Quota Kimi",
     "empty_title": "Không có File xác thực Kimi",
     "empty_desc": "Tải lên credential Kimi để xem quota còn lại.",
-    "idle": "Nhấn vào đây để làm mới quota",
+    "idle": "Kiểm tra quota",
     "loading": "Đang tải quota...",
     "load_failed": "Không thể tải quota: {{message}}",
     "missing_auth_index": "File xác thực thiếu auth_index",
@@ -628,7 +629,7 @@
     "title": "Quota Grok",
     "empty_title": "Không có File xác thực xAI/Grok",
     "empty_desc": "Đăng nhập bằng xAI OAuth để xem quota Grok.",
-    "idle": "Nhấn vào đây để làm mới quota",
+    "idle": "Kiểm tra quota",
     "loading": "Đang tải quota...",
     "load_failed": "Không thể tải quota: {{message}}",
     "missing_auth_index": "File xác thực thiếu auth_index",
@@ -681,23 +682,8 @@
     "list_empty_all": "Chưa có model nào bị vô hiệu hóa. Chọn một provider để bắt đầu.",
     "upgrade_required": "Phiên bản CPA hiện tại không hỗ trợ vô hiệu hóa model OAuth. Vui lòng nâng cấp.",
     "upgrade_required_title": "Vui lòng nâng cấp CLI Proxy API",
-    "upgrade_required_desc": "Phiên bản máy chủ hiện tại không hỗ trợ lấy danh sách vô hiệu hóa model OAuth. Vui lòng nâng cấp lên phiên bản CPA (CLI Proxy API) mới nhất và thử lại.",
-    "editor_description": "Chọn các model mà provider hiển thị bằng cách chọn riêng lẻ hoặc dùng quy tắc ký tự đại diện (wildcard).",
-    "models_hint": "Mở rộng danh sách để chọn model hoặc nhập quy tắc ký tự đại diện bên dưới.",
-    "description": "Việc vô hiệu hóa model theo từng provider được hiển thị dưới dạng thẻ; nhấn vào thẻ để chỉnh sửa hoặc xóa. Hỗ trợ ký tự đại diện * và phạm vi áp dụng theo bộ lọc file xác thực.",
-    "add": "Thêm vô hiệu hóa",
-    "add_title": "Thêm vô hiệu hóa model của provider",
-    "edit_title": "Chỉnh sửa vô hiệu hóa model cho {{provider}}",
-    "provider_label": "Provider",
-    "provider_placeholder": "ví dụ codex / openai",
-    "provider_hint": "Mặc định theo bộ lọc hiện tại; chọn provider có sẵn hoặc nhập tên mới.",
-    "save": "Lưu/Cập nhật",
-    "delete": "Xóa Provider",
-    "delete_confirm": "Xóa vô hiệu hóa model của {{provider}}?",
-    "delete_success": "Đã xóa vô hiệu hóa model của provider",
-    "delete_failed": "Không thể xóa vô hiệu hóa model",
-    "model_count": "{{count}} model bị vô hiệu hóa",
-    "provider_required": "Vui lòng nhập provider trước"  },
+    "upgrade_required_desc": "Phiên bản máy chủ hiện tại không hỗ trợ lấy danh sách vô hiệu hóa model OAuth. Vui lòng nâng cấp lên phiên bản CPA (CLI Proxy API) mới nhất và thử lại."
+  },
   "excluded_models": {
     "trigger_summary": "{{excluded}} bị loại trừ · {{available}} khả dụng",
     "trigger_summary_rules": "{{n}} quy tắc",
@@ -776,25 +762,7 @@
     "upgrade_required_title": "Vui lòng nâng cấp CLI Proxy API",
     "upgrade_required_desc": "Máy chủ hiện tại không hỗ trợ API bí danh model OAuth. Vui lòng nâng cấp lên phiên bản CLI Proxy API (CPA) mới nhất.",
     "mapping_row": "Ánh xạ bí danh {{number}}",
-    "remove_mapping": "Xóa ánh xạ bí danh {{number}}",
-    "add": "Thêm bí danh",
-    "add_title": "Thêm bí danh model của provider",
-    "provider_label": "Provider",
-    "provider_placeholder": "ví dụ codex / vertex",
-    "provider_hint": "Mặc định theo bộ lọc hiện tại; chọn provider có sẵn hoặc nhập tên mới.",
-    "alias_label": "Bí danh model",
-    "save": "Lưu/Cập nhật",
-    "delete_confirm": "Xóa bí danh model của {{provider}}?",
-    "delete_link_title": "Bỏ liên kết ánh xạ",
-    "delete_link_confirm": "Bỏ liên kết ánh xạ từ <code>{{sourceModel}}</code> ({{provider}}) sang bí danh <code>{{alias}}</code>?",
-    "delete_alias_title": "Xóa bí danh",
-    "delete_alias_confirm": "Xóa bí danh <code>{{alias}}</code> và bỏ ánh xạ tất cả model liên quan?",
-    "delete_success": "Đã xóa bí danh model",
-    "delete_failed": "Không thể xóa bí danh model",
-    "model_count": "{{count}} bí danh",
-    "provider_required": "Vui lòng nhập provider trước",
-    "edit_title": "Chỉnh sửa bí danh model cho {{provider}}",
-    "mapping_hint": "Chọn model gốc, sau đó nhập bí danh mà client của bạn sẽ dùng."
+    "remove_mapping": "Xóa ánh xạ bí danh {{number}}"
   },
   "model_rules": {
     "section_label": "Quy tắc model",
@@ -962,6 +930,47 @@
     "devin_callback_placeholder": "http://127.0.0.1:<cổng-máy-chủ>/devin/callback?code=...&state=...",
     "devin_callback_invalid": "Dán URL callback http/https hoàn chỉnh chứa state và mã ủy quyền hoặc thông báo lỗi.",
     "devin_callback_state_mismatch": "Callback này không thuộc về lượt đăng nhập Devin hiện tại. Vui lòng dùng URL cuối cùng từ lần thử này; không tái sử dụng callback cũ.",
+    "copilot_oauth_title": "GitHub Copilot OAuth",
+    "copilot_oauth_button": "Đăng nhập bằng GitHub Copilot",
+    "copilot_open_link": "Mở liên kết",
+    "copilot_copy_link": "Sao chép liên kết",
+    "copilot_oauth_status_waiting": "Đang chờ xác thực...",
+    "copilot_oauth_status_success": "Xác thực thành công!",
+    "copilot_oauth_status_error": "Xác thực thất bại:",
+    "copilot_oauth_start_error": "Không thể bắt đầu GitHub Copilot OAuth:",
+    "kilo_oauth_title": "Kilo Code OAuth",
+    "kilo_oauth_button": "Log in with Kilo Code",
+    "kilo_open_link": "Open Link",
+    "kilo_copy_link": "Copy Link",
+    "kilo_oauth_status_waiting": "Waiting for authentication...",
+    "kilo_oauth_status_success": "Authentication successful!",
+    "kilo_oauth_status_error": "Authentication failed:",
+    "kilo_oauth_start_error": "Failed to start Kilo Code OAuth:",
+    "github_oauth_title": "GitHub Copilot OAuth",
+    "github_oauth_button": "Log in with GitHub Copilot",
+    "github_open_link": "Open Link",
+    "github_copy_link": "Copy Link",
+    "github_oauth_status_waiting": "Waiting for authentication...",
+    "github_oauth_status_success": "Authentication successful!",
+    "github_oauth_status_error": "Authentication failed:",
+    "github_oauth_start_error": "Failed to start GitHub Copilot OAuth:",
+    "cursor_oauth_title": "Cursor OAuth",
+    "cursor_oauth_button": "Log in with Cursor",
+    "cursor_open_link": "Open Link",
+    "cursor_copy_link": "Copy Link",
+    "cursor_oauth_status_waiting": "Waiting for authentication...",
+    "cursor_oauth_status_success": "Authentication successful!",
+    "cursor_oauth_status_error": "Authentication failed:",
+    "cursor_oauth_start_error": "Failed to start Cursor OAuth:",
+    "gitlab_oauth_title": "GitLab Duo OAuth",
+    "gitlab_oauth_button": "Log in with GitLab Duo",
+    "gitlab_open_link": "Open Link",
+    "gitlab_copy_link": "Copy Link",
+    "gitlab_oauth_status_waiting": "Waiting for authentication...",
+    "gitlab_oauth_status_success": "Authentication successful!",
+    "gitlab_oauth_status_error": "Authentication failed:",
+    "gitlab_oauth_start_error": "Failed to start GitLab Duo OAuth:",
+    "copilot_oauth_polling_error": "Không thể kiểm tra trạng thái xác thực:",
     "meta_oauth_title": "Muse (Meta) OAuth",
     "meta_oauth_button": "Đăng nhập bằng Muse",
     "meta_open_link": "Mở liên kết",
@@ -982,53 +991,7 @@
     "kimi_ai_oauth_status_success": "Xác thực thành công!",
     "kimi_ai_oauth_status_error": "Xác thực thất bại:",
     "kimi_ai_oauth_start_error": "Không thể bắt đầu đăng nhập Kimi quốc tế:",
-    "kimi_ai_oauth_polling_error": "Không thể kiểm tra trạng thái xác thực:",
-    "qoder_oauth_title": "Qoder OAuth",
-    "qoder_oauth_button": "Bắt đầu đăng nhập Qoder",
-    "qoder_oauth_hint": "Đăng nhập Qoder bằng mã thiết bị và tự động lưu thông tin xác thực.",
-    "qoder_oauth_url_label": "Liên kết ủy quyền:",
-    "qoder_open_link": "Mở liên kết",
-    "qoder_copy_link": "Sao chép liên kết",
-    "qoder_oauth_status_waiting": "Đang chờ xác thực...",
-    "qoder_oauth_status_success": "Xác thực thành công!",
-    "qoder_oauth_status_error": "Xác thực thất bại:",
-    "qoder_oauth_start_error": "Không thể bắt đầu Qoder OAuth:",
-    "kilo_oauth_title": "Kilo OAuth",
-    "kilo_oauth_button": "Bắt đầu đăng nhập Kilo",
-    "kilo_oauth_url_label": "Liên kết ủy quyền:",
-    "kilo_open_link": "Mở liên kết",
-    "kilo_copy_link": "Sao chép liên kết",
-    "kilo_oauth_status_waiting": "Đang chờ xác thực...",
-    "kilo_oauth_status_success": "Xác thực thành công!",
-    "kilo_oauth_status_error": "Xác thực thất bại:",
-    "kilo_oauth_start_error": "Không thể bắt đầu Kilo OAuth:",
-    "github_oauth_title": "GitHub Copilot OAuth",
-    "github_oauth_button": "Bắt đầu đăng nhập GitHub Copilot",
-    "github_oauth_url_label": "Liên kết ủy quyền:",
-    "github_open_link": "Mở liên kết",
-    "github_copy_link": "Sao chép liên kết",
-    "github_oauth_status_waiting": "Đang chờ xác thực...",
-    "github_oauth_status_success": "Xác thực thành công!",
-    "github_oauth_status_error": "Xác thực thất bại:",
-    "github_oauth_start_error": "Không thể bắt đầu GitHub Copilot OAuth:",
-    "cursor_oauth_title": "Cursor OAuth",
-    "cursor_oauth_button": "Bắt đầu đăng nhập Cursor",
-    "cursor_oauth_url_label": "Liên kết ủy quyền:",
-    "cursor_open_link": "Mở liên kết",
-    "cursor_copy_link": "Sao chép liên kết",
-    "cursor_oauth_status_waiting": "Đang chờ xác thực...",
-    "cursor_oauth_status_success": "Xác thực thành công!",
-    "cursor_oauth_status_error": "Xác thực thất bại:",
-    "cursor_oauth_start_error": "Không thể bắt đầu Cursor OAuth:",
-    "gitlab_oauth_title": "GitLab Duo OAuth",
-    "gitlab_oauth_button": "Bắt đầu đăng nhập GitLab",
-    "gitlab_oauth_url_label": "Liên kết ủy quyền:",
-    "gitlab_open_link": "Mở liên kết",
-    "gitlab_copy_link": "Sao chép liên kết",
-    "gitlab_oauth_status_waiting": "Đang chờ xác thực...",
-    "gitlab_oauth_status_success": "Xác thực thành công!",
-    "gitlab_oauth_status_error": "Xác thực thất bại:",
-    "gitlab_oauth_start_error": "Không thể bắt đầu GitLab OAuth:"
+    "kimi_ai_oauth_polling_error": "Không thể kiểm tra trạng thái xác thực:"
   },
   "stats": {
     "success": "Thành công",
@@ -1292,8 +1255,8 @@
           "stabilize_device": "Ổn định hồ sơ thiết bị",
           "stabilize_device_desc": "Cố định OS/Kiến trúc và ổn định vân tay phần mềm theo từng credential/API key",
           "beta_features": "Tính năng Beta",
-          "codex_identity_confuse": "Làm mờ danh tính Codex",
-          "codex_identity_confuse_desc": "Khi định tuyến fill-first hoặc gắn kết phiên, ánh xạ lại prompt_cache_key và danh tính cài đặt Codex theo thông tin xác thực đã chọn."
+          "codex_identity_confuse": "Confuse Codex identity",
+          "codex_identity_confuse_desc": "Spoof the Codex client identity on upstream requests."
         },
         "network": {
           "title": "Cấu hình mạng",
@@ -1428,6 +1391,8 @@
         "payload_invalid_number": "Nhập số hợp lệ",
         "payload_invalid_boolean": "Chọn true hoặc false",
         "payload_invalid_json": "Nhập JSON hợp lệ",
+        "invalid_server_id": "Nhập UUID khác không có dấu gạch nối.",
+        "invalid_oauth_error_rules": "Kiểm tra mã trạng thái, điều kiện khớp và hành động của quy tắc {{number}} trong kênh “{{channel}}”.",
         "invalid_trusted_proxies": "Mỗi proxy đáng tin cậy phải là một địa chỉ IP hoặc CIDR hợp lệ.",
         "invalid_discovery_service_type": "Sử dụng định dạng _tên._tcp: tên phải gồm 1–15 chữ cái, chữ số hoặc dấu gạch nối, không bắt đầu hoặc kết thúc bằng dấu gạch nối.",
         "invalid_duration": "Nhập khoảng thời gian hợp lệ, chẳng hạn như 30s hoặc 3h",
@@ -1453,6 +1418,10 @@
         "add": "Thêm"
       },
       "serverExtras": {
+        "serverId": {
+          "label": "ID triển khai",
+          "hint": "UUID cố định của bản triển khai. Lưu giá trị trống sẽ tạo ID mới."
+        },
         "trustedProxies": {
           "label": "Proxy đáng tin cậy",
           "hint": "Địa chỉ IP hoặc CIDR; để trống nghĩa là các header chuyển tiếp không được tin cậy. Tin cậy dải mạng chứa tất cả địa chỉ có nguy cơ giả mạo IP client. Yêu cầu khởi động lại backend."
@@ -1492,6 +1461,11 @@
         "discoveryHint": "Yêu cầu giao diện mạng vật lý hỗ trợ multicast và địa chỉ lắng nghe non-loopback. Docker thường cần host networking; không đảm bảo khả năng tiếp cận."
       },
       "additions": {
+        "oauthErrorRules": {
+          "label": "Quy tắc lỗi yêu cầu OAuth",
+          "hint": "Đối chiếu lỗi từ máy chủ nguồn theo thứ tự cho từng kênh OAuth để quyết định chuyển thông tin xác thực và thời gian chờ.",
+          "channel": "Kênh OAuth (có thể nhập kênh của plugin)"
+        },
         "oauthTitle": "Hành vi của provider OAuth",
         "oauthHint": "Các cài đặt provider này chỉ áp dụng cho credential OAuth / file xác thực, không áp dụng cho credential API key.",
         "claudeTitle": "Claude",
@@ -1575,7 +1549,7 @@
         },
         "antigravityConnectionPoolMaxIdleConnsPerHost": {
           "label": "Số kết nối nhàn rỗi tối đa trên mỗi host",
-          "hint": "Số kết nối nhàn rỗi tối đa được duy trì cho mỗi host upstream trên mỗi credential. Mặc định: 2; giới hạn tối đa 100. Bằng 0 sẽ dùng mặc định của Go là 2; giá trị âm sẽ chuyển sang kết nối ngắn hạn."
+          "hint": "Số kết nối nhàn rỗi tối đa cho mỗi máy chủ nguồn và mỗi thông tin xác thực. Để trống để dùng mặc định 2, giới hạn là 100. Giá trị 0 hoặc âm sử dụng kết nối ngắn hạn."
         },
         "xaiInjectXSearch": {
           "label": "Chèn x_search",
@@ -1637,6 +1611,8 @@
     },
     "source_changes_before_visual": "Lưu hoặc hủy các chỉnh sửa mã nguồn chưa lưu trước khi chuyển sang chế độ trực quan.",
     "precise_save_incomplete": "Quá trình lưu chính xác chưa hoàn tất; một số thay đổi có thể đã được áp dụng. Bản nháp của bạn được giữ lại. Hãy lưu lại để xem xét các khác biệt còn lại trên máy chủ.",
+    "unsafe_yaml_structure": "Trình chỉnh sửa trực quan không thể thay đổi {{path}} mà không ảnh hưởng đến các thiết lập YAML khác. Bản nháp được giữ lại. Hãy thực hiện thay đổi này trong trình chỉnh sửa mã nguồn.",
+    "sensitive_word_comments": "Lưu {{path}} ở chế độ trực quan sẽ làm mất chú thích YAML. Bản nháp vẫn được giữ. Hãy chuyển sang trình chỉnh sửa mã nguồn để kiểm tra và lưu cả chú thích.",
     "concurrent_list_conflict": "Danh sách trên máy chủ {{path}} đã thay đổi sau mốc cơ sở bản nháp của bạn. Thao tác lưu bị chặn để tránh ghi đè các thay đổi đó. Bản nháp của bạn được giữ lại; hãy ghi lại các chỉnh sửa, sau đó tải lại cấu hình và hợp nhất.",
     "precise_save_recovery_required": "Không thể đọc lại kết quả lưu. Đã tạm dừng chỉnh sửa. Lưu lại để khôi phục mốc cơ sở của bản nháp, hoặc tải lại cấu hình."
   },
@@ -1649,8 +1625,9 @@
     "hide_details": "Ẩn chi tiết"
   },
   "quota_management": {
+    "open_verification_link": "Mở liên kết xác minh",
     "title": "Quản lý Quota",
-    "refresh_all_credentials": "Làm mới mọi credential",
+    "refresh_all_credentials": "Làm mới mọi quota",
     "sort_label": "Sắp xếp",
     "sort_default": "Mặc định",
     "sort_soonest": "Sớm khôi phục nhất",
@@ -1658,7 +1635,7 @@
     "meta_loaded": "{{count}} đã tải",
     "meta_attention": "{{count}} cần chú ý",
     "empty_title": "Không có credential hỗ trợ quota",
-    "empty_desc": "Kết nối credential Antigravity, Claude, Codex, xAI hoặc Kimi để theo dõi quota tại đây.",
+    "empty_desc": "Thêm credential OAuth hỗ trợ kiểm tra quota để xem quota.",
     "windows_title": "Cửa sổ quota",
     "windows_span_weekly": "hai tuần",
     "windows_span_session": "ba ngày",
@@ -1863,13 +1840,7 @@
     "invalid_json": "Nhập JSON hợp lệ",
     "expected_array": "Nhập mảng JSON",
     "expected_object": "Nhập đối tượng JSON",
-    "invalid_enum": "Chọn một trong các giá trị enum đã khai báo",
-    "refresh": "Làm mới",
-    "global_status": "Trạng thái toàn cục",
-    "global_enabled": "Đang bật",
-    "global_disabled": "Đã tắt",
-    "discovered": "Đã phát hiện",
-    "effective": "Có hiệu lực"
+    "invalid_enum": "Chọn một trong các giá trị enum đã khai báo"
   },
   "plugin_store": {
     "description_show_more": "Hiện thêm",
@@ -1943,29 +1914,8 @@
     "gate_step1_action": "Tôi muốn cài plugin này",
     "gate_step2_action": "Tôi đã đọc và hiểu các rủi ro này",
     "gate_step3_prompt": "Để xác nhận, nhập \"{{token}}\" vào ô bên dưới",
-    "gate_step3_action": "Cài đặt plugin này",
-    "gate_step3_hint": "Nhập chính xác mã định danh hiển thị ở trên để cho phép cài đặt.",
-    "title": "Cửa hàng Plugin",
-    "description": "Duyệt registry plugin, sau đó cài đặt hoặc cập nhật plugin cho backend hiện tại.",
-    "global_status": "Trạng thái toàn cục",
-    "global_enabled": "Đang bật",
-    "global_disabled": "Đã tắt",
-    "plugins_dir": "Thư mục plugin",
-    "stat_available": "Khả dụng",
-    "search_placeholder": "Tìm ID, tên, tác giả hoặc tag plugin...",
-    "search_label": "Tìm cửa hàng plugin",
-    "filter_label": "Lọc theo trạng thái cài đặt",
-    "filter_all": "Tất cả",
-    "filter_installed": "Đã cài",
-    "filter_not_installed": "Chưa cài",
-    "filter_updates": "Có bản cập nhật",
-    "badge_update": "Có bản cập nhật",
-    "badge_effective": "Có hiệu lực",
-    "version_arrow": "v{{from}} → v{{to}}",
-    "manage": "Quản lý",
-    "no_matches": "Không có plugin phù hợp",
-    "no_matches_desc": "Không có plugin nào khớp tìm kiếm hoặc bộ lọc hiện tại.",
-    "clear_filters": "Xóa bộ lọc"  },
+    "gate_step3_action": "Cài đặt plugin này"
+  },
   "plugin_resource": {
     "page_count": "{{count}} trang",
     "load_failed": "Không thể tải trang plugin",
@@ -2029,13 +1979,13 @@
   },
   "language": {
     "switch": "Ngôn ngữ",
-    "chinese": "中文",
+    "chinese": "简体中文",
     "chinese_tw": "繁體中文（台灣）",
     "english": "English",
     "russian": "Русский",
     "vietnamese": "Tiếng Việt",
     "korean": "한국어",
-    "turkish": "Tiếng Thổ Nhĩ Kỳ"
+    "turkish": "Türkçe"
   },
   "theme": {
     "switch": "Giao diện",
@@ -2057,6 +2007,43 @@
     "version": "Phiên bản giao diện quản lý"
   },
   "providersPage": {
+    "connections": {
+      "edit": "Chỉnh sửa kết nối",
+      "create": "Thêm kết nối",
+      "search": "Tìm theo kết nối, khóa, URL hoặc tiền tố…",
+      "keyCount_one": "{{count}} khóa",
+      "keyCount_other": "{{count}} khóa",
+      "keysActive_one": "{{active}}/{{count}} khóa đang bật",
+      "keysActive_other": "{{active}}/{{count}} khóa đang bật",
+      "disableKeys": "Tắt tất cả khóa trong “{{name}}”",
+      "enableKeys": "Bật tất cả khóa trong “{{name}}”"
+    },
+    "nativeGroup": {
+      "defaults": "Thiết lập mặc định của kết nối",
+      "description": "Các khóa kế thừa thiết lập này trừ khi có giá trị ghi đè riêng. URL cơ sở áp dụng cho mọi khóa.",
+      "name": "Tên kết nối",
+      "headersJson": "Tiêu đề yêu cầu (đối tượng JSON)",
+      "excluded": "Mô hình bị loại trừ (mỗi dòng một mô hình)",
+      "pool": "Nhóm kết nối",
+      "configurePool": "Cấu hình nhóm kết nối",
+      "poolHint": "Khi thêm nhóm kết nối, tính năng tái sử dụng kết nối được bật theo mặc định. Mỗi khóa có các kết nối riêng. Nếu thời gian chờ hoặc giới hạn bằng 0 hay âm, kết nối sẽ không được tái sử dụng.",
+      "poolEnabled": "Tái sử dụng kết nối",
+      "poolAuto": "Mặc định (bật)",
+      "poolTimeout": "Thời gian chờ của kết nối nhàn rỗi",
+      "poolLimit": "Số kết nối nhàn rỗi tối đa trên mỗi máy chủ",
+      "invalidLimit": "Số kết nối nhàn rỗi tối đa phải là số nguyên an toàn.",
+      "modelNameRequired": "Nhập tên mô hình phía nhà cung cấp cho từng mô hình.",
+      "disabled": "Tắt nhóm khóa này"
+    },
+    "groupActions": {
+      "search": "Tìm kết nối, khóa, URL hoặc tiền tố…",
+      "create": "Tạo kết nối",
+      "edit": "Sửa kết nối",
+      "delete": "Xóa kết nối",
+      "append": "Thêm khóa",
+      "confirm": "Xóa kết nối “{{name}}” và tất cả {{count}} khóa?",
+      "settings": "Cài đặt kết nối"
+    },
     "header": {
       "title": "AI Provider",
       "activeResources": "{{active}}/{{total}} tài nguyên đang hoạt động",
@@ -2074,7 +2061,9 @@
       "save": "Lưu",
       "create": "Tạo",
       "enable": "Bật",
-      "disable": "Tắt"
+      "disable": "Tắt",
+      "newFor": "Thêm {{provider}}",
+      "addProvider": "Thêm nhà cung cấp"
     },
     "categories": {
       "title": "Provider",
@@ -2087,28 +2076,18 @@
       "interactions": "Interactions API",
       "codex": "Codex",
       "xai": "xAI",
-      "opencode": "OpenCode Zen",
-      "opencodeGo": "OpenCode Go",
       "claude": "Claude",
-      "claudeApi": "ClaudeAPI",
       "vertex": "Vertex",
       "openaiCompatibility": "Tương thích OpenAI",
       "apikeyFun": "APIKEY.FUN",
-      "code0": "Code0",
       "fennoAI": "FennoAI",
       "qiniuCloud": "Qiniu Cloud",
-      "lmuAI": "LMU AI (Linhmou AI)",
-      "infistar": "Infistar",
       "kimi": "Kimi",
-      "meta": "Muse (Meta)"
+      "meta": "Muse (Meta)",
+      "opencode": "OpenCode Zen",
+      "opencodeGo": "OpenCode Go"
     },
     "table": {
-      "key": "Key",
-      "baseUrl": "Base URL",
-      "prefix": "Tiền tố",
-      "models": "Model/Header",
-      "status": "Trạng thái",
-      "actions": "Hành động",
       "metrics": {
         "models": "Model",
         "keys": "Key",
@@ -2116,9 +2095,10 @@
       },
       "websocketsTag": "WebSocket",
       "cloakTag": "Cloak",
-      "empty": "Chưa có tài nguyên nào, nhấn \"Mới\" để thêm.",
       "filterPlaceholder": "Tìm key, URL, tiền tố…",
-      "cliProfileTag": "Hồ sơ CLI"
+      "cliProfileTag": "Hồ sơ CLI",
+      "emptyBrand": "Chưa có cấu hình {{provider}}",
+      "noMatch": "Không có tài nguyên phù hợp với bộ lọc"
     },
     "sponsor": {
       "protocolSummary": "Anthropic / OpenAI / Gemini / Codex API (Responses)",
@@ -2136,6 +2116,7 @@
       "usageInvalid": "Key không hợp lệ",
       "usageEmpty": "Endpoint không trả về dữ liệu sử dụng nào.",
       "usageApiKeyRequired": "Cần có API key",
+      "ambiguousProtocols": "Có nhiều nhóm khớp với {{protocols}}. Hãy chỉnh sửa các nhóm này trong trình chỉnh sửa nhà cung cấp tương ứng.",
       "aggregationConflict": "Provider được nhóm này chứa nhiều cấu hình backend hoặc key OpenAI. Hãy chỉnh trong cấu hình nguồn để tránh mất dữ liệu.",
       "partialMutationWarning": "Thao tác thất bại sau khi một hoặc nhiều giao thức có thể đã được cập nhật. Cấu hình mới nhất đã được tải lại; hãy xem lại trước khi thử lại.",
       "groupedKeysTitle": "Key được nhóm",
@@ -2186,15 +2167,6 @@
         "openai": "Tương thích OpenAI",
         "gemini": "Gemini",
         "codexResponses": "Codex API (Responses)"
-      },
-      "kimiPromo": "Người dùng mới nạp tiền lần đầu thành công sẽ được tặng hạn mức API trị giá 10% số tiền nạp, tối đa ¥1000. Ưu đãi kết thúc vào ngày 30 tháng 9.",
-      "double11": {
-        "badge": "Ưu đãi 11.11 · Có hạn",
-        "title": "{{provider}} khuyến mãi nạp tiền 11.11",
-        "description": "Nạp tiền vào {{provider}} trong thời gian sự kiện để được tặng thêm {{percent}}% giá trị nạp.",
-        "bonus": "Tặng thêm khi nạp",
-        "cta": "Tham gia ngay",
-        "ctaAria": "Tham gia ngay sự kiện nạp tiền 11.11 của {{provider}} (mở trong thẻ mới)"
       }
     },
     "status": {
@@ -2278,8 +2250,6 @@
       },
       "cloakCacheUserId": "Cache user_id",
       "cloakCacheUserIdHint": "Dùng lại user_id Claude cloak theo từng API key",
-      "experimentalCchSigning": "Ký CCH thử nghiệm",
-      "experimentalCchSigningHint": "Ký body /v1/messages Claude đã cloak cuối cùng bằng CCH",
       "validation": {
         "nameRequired": "Tên là bắt buộc",
         "apiKeyRequired": "Cần ít nhất một API key",
@@ -2290,7 +2260,15 @@
       "fingerprintProfile": "Dấu vân tay yêu cầu",
       "fingerprintProfileDefault": "Mặc định (do phía gọi kiểm soát)",
       "fingerprintProfileClaudeCodeCli": "Claude Code CLI",
-      "fingerprintProfileHint": "Mặc định giữ nguyên prompt và header của phía gọi, hoặc chọn sử dụng dấu vân tay yêu cầu của Claude Code CLI."
+      "fingerprintProfileHint": "Mặc định giữ nguyên prompt và header của phía gọi, hoặc chọn sử dụng dấu vân tay yêu cầu của Claude Code CLI.",
+      "sections": {
+        "connection": "Kết nối",
+        "connectivity": "Kiểm tra kết nối",
+        "routing": "Điều phối",
+        "advanced": "Nâng cao"
+      },
+      "headerName": "Tên header",
+      "headerValue": "Giá trị header"
     },
     "delete": {
       "title": "Xóa tài nguyên",
@@ -2352,7 +2330,8 @@
         "selectAll": "Chọn tất cả",
         "clear": "Xóa",
         "empty": "Chưa cấu hình model nào"
-      }
+      },
+      "clearFilters": "Xóa bộ lọc"
     },
     "modelCatalog": {
       "notLoaded": "Chưa tải"
@@ -2398,6 +2377,24 @@
       "modelName": "Tên model",
       "modelAlias": "Bí danh (tùy chọn)"
     },
+    "nativeKey": {
+      "routing": "Cài đặt giao thức",
+      "nativeToolSearch": "Tin cậy điểm cuối tùy chỉnh để tìm công cụ gốc của Anthropic",
+      "interactions": "Dùng Vertex Interactions API",
+      "openapi": "Dùng điểm cuối Vertex OpenAPI",
+      "location": "Khu vực OpenAPI",
+      "pool": "Nhóm kết nối",
+      "poolHint": "Cấu hình tùy chỉnh bật nhóm kết nối trừ khi bị tắt tại đây hoặc ở nhóm cha. Trường trống sẽ kế thừa. Thời gian chờ hoặc giới hạn không dương sẽ tắt tái sử dụng.",
+      "reuse": "Tái sử dụng kết nối đến máy chủ",
+      "timeout": "Thời gian chờ khi rảnh (ví dụ: 5m)",
+      "maxIdle": "Số kết nối rảnh tối đa mỗi máy chủ",
+      "invalidMaxIdle": "Số kết nối rảnh tối đa phải là số nguyên an toàn.",
+      "empty": "Để trống",
+      "valueSource": "{{field}}: nguồn giá trị",
+      "inheritHint": "Các trường kế thừa dùng cài đặt của kết nối. Chọn để trống hoặc ghi đè để đặt giá trị riêng cho khóa này.",
+      "disableKey": "Tắt khóa này",
+      "disableShort": "Tắt"
+    },
     "runtimePolicy": {
       "title": "Chính sách thực thi nâng cao",
       "description": "Kế thừa sẽ dùng chính sách nhóm cha, sau đó là mặc định của backend. Ghi đè chỉ áp dụng cho mục này.",
@@ -2440,6 +2437,20 @@
         "continue": "Tiếp tục",
         "continue-and-cooldown": "Tiếp tục và cooldown"
       }
+    },
+    "card": {
+      "requests": "Yêu cầu"
+    },
+    "picker": {
+      "featured": "Kết nối nhanh",
+      "featuredBadge": "Đề xuất",
+      "oneKey": "Một key cho {{count}} giao thức",
+      "official": "API chính thức",
+      "custom": "Tùy chỉnh",
+      "connect": "Kết nối",
+      "connected": "Đã kết nối {{count}}",
+      "onboardingTitle": "Kết nối nhà cung cấp AI đầu tiên",
+      "moreQuickConnect": "Thêm đối tác kết nối nhanh"
     }
   },
   "devin_quota": {
@@ -2455,16 +2466,27 @@
     "stale_request": "Kết nối hoặc credential đã thay đổi. Vui lòng thử lại.",
     "empty_data": "Devin không trả về dữ liệu quota khả dụng nào.",
     "loading": "Đang truy vấn quota Devin…",
-    "idle": "Nhấn để truy vấn quota Devin",
+    "idle": "Kiểm tra quota",
     "load_failed": "Truy vấn quota thất bại: {{message}}",
     "empty_title": "Không có credential Devin",
     "empty_desc": "Tải lên file credential Devin hoặc đăng nhập bằng CLI backend để truy vấn quota."
+  },
+  "copilot_quota": {
+    "title": "Quota GitHub Copilot",
+    "empty_title": "Không có credential GitHub Copilot",
+    "empty_desc": "Đăng nhập bằng GitHub Copilot OAuth hoặc tải lên file credential GitHub Copilot để truy vấn quota.",
+    "idle": "Kiểm tra quota",
+    "loading": "Đang truy vấn quota GitHub Copilot…",
+    "load_failed": "Truy vấn quota thất bại: {{message}}",
+    "remaining": "Còn lại {{percent}}%",
+    "premium": "Hạn mức hằng tháng",
+    "unavailable": "Không thể lấy hạn mức. Hãy kiểm tra thông tin xác thực Copilot và thử lại."
   },
   "meta_quota": {
     "title": "Quota Muse (Meta)",
     "empty_title": "Không có credential Muse",
     "empty_desc": "Đăng nhập bằng Muse OAuth hoặc tải lên file credential Meta để truy vấn quota.",
-    "idle": "Nhấn để truy vấn quota Muse",
+    "idle": "Kiểm tra quota",
     "loading": "Đang truy vấn quota Muse…",
     "load_failed": "Truy vấn quota thất bại: {{message}}",
     "missing_auth_index": "File xác thực thiếu auth_index",
@@ -2568,39 +2590,6 @@
     "unsupported": "Máy chủ này không hỗ trợ liên kết SIWC.",
     "expired": "Phiên liên kết đã hết hạn. Hãy bắt đầu lại."
   },
-  "qoder_quota": {
-    "title": "Quota Qoder",
-    "empty_title": "Chưa có file xác thực Qoder",
-    "empty_desc": "Đăng nhập Qoder để xem quota còn lại.",
-    "idle": "Nhấn để làm mới quota",
-    "loading": "Đang tải quota...",
-    "load_failed": "Không thể tải quota: {{message}}",
-    "empty_data": "Chưa có dữ liệu quota Qoder. Hãy làm mới file xác thực sau khi đồng bộ model Qoder.",
-    "refresh_button": "Làm mới quota",
-    "fetch_all": "Tải tất cả",
-    "usage_label": "Mức sử dụng",
-    "remaining_amount": "Còn lại {{amount}}",
-    "expires_at": "Hết hạn {{time}}",
-    "org_resource_remaining": "Tài nguyên tổ chức còn lại",
-    "quota_exceeded": "Đã vượt quota",
-    "unit_default": "tín dụng"
-  },
-  "usage_stats": {
-    "title": "Thống kê sử dụng",
-    "subtitle": "Kết quả yêu cầu theo từng nhà cung cấp từ runtime proxy.",
-    "refresh": "Làm mới",
-    "last_updated": "Cập nhật lần cuối",
-    "load_failed": "Không thể tải thống kê sử dụng",
-    "total_requests": "Tổng yêu cầu",
-    "success": "Thành công",
-    "failure": "Thất bại",
-    "api_breakdown": "Chi tiết theo API",
-    "api": "API",
-    "failures": "Lỗi",
-    "no_data": "Chưa có dữ liệu sử dụng",
-    "recent_requests": "Yêu cầu gần đây (khoảng 10 phút)",
-    "credentials": "Thông tin xác thực"
-  },
   "sensitive_replacements": {
     "literal_title": "Thay thế văn bản nguyên dạng",
     "pattern_title": "Thay thế bằng biểu thức chính quy",
@@ -2624,5 +2613,22 @@
     "remove_pattern": "Xóa quy tắc regex dòng {{row}}",
     "move_up": "Chuyển quy tắc regex dòng {{row}} lên",
     "move_down": "Chuyển quy tắc regex dòng {{row}} xuống"
+  },
+  "qoder_quota": {
+    "title": "Quota Qoder",
+    "empty_title": "Chưa có file xác thực Qoder",
+    "empty_desc": "Đăng nhập Qoder để xem quota còn lại.",
+    "idle": "Nhấn để làm mới quota",
+    "loading": "Đang tải quota...",
+    "load_failed": "Không thể tải quota: {{message}}",
+    "empty_data": "Chưa có dữ liệu quota Qoder. Hãy làm mới file xác thực sau khi đồng bộ model Qoder.",
+    "refresh_button": "Làm mới quota",
+    "fetch_all": "Tải tất cả",
+    "usage_label": "Mức sử dụng",
+    "remaining_amount": "Còn lại {{amount}}",
+    "expires_at": "Hết hạn {{time}}",
+    "org_resource_remaining": "Tài nguyên tổ chức còn lại",
+    "quota_exceeded": "Đã vượt quota",
+    "unit_default": "tín dụng"
   }
 }

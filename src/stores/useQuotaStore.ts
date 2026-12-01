@@ -12,6 +12,7 @@ import type {
   CodexQuotaState,
   DevinQuotaState,
   KimiQuotaState,
+  CopilotQuotaState,
   MetaQuotaState,
   QoderQuotaState,
   PluginQuotaState,
@@ -35,6 +36,7 @@ interface QuotaStoreState {
   codexCreditOverageOperations: Record<string, CodexCreditOverageOperation>;
   devinQuota: Record<string, DevinQuotaState>;
   kimiQuota: Record<string, KimiQuotaState>;
+  copilotQuota: Record<string, CopilotQuotaState>;
   metaQuota: Record<string, MetaQuotaState>;
   qoderQuota: Record<string, QoderQuotaState>;
   pluginQuota: Record<string, PluginQuotaState>;
@@ -50,6 +52,7 @@ interface QuotaStoreState {
   setCodexQuota: (updater: QuotaUpdater<Record<string, CodexQuotaState>>) => void;
   setDevinQuota: (updater: QuotaUpdater<Record<string, DevinQuotaState>>) => void;
   setKimiQuota: (updater: QuotaUpdater<Record<string, KimiQuotaState>>) => void;
+  setCopilotQuota: (updater: QuotaUpdater<Record<string, CopilotQuotaState>>) => void;
   setMetaQuota: (updater: QuotaUpdater<Record<string, MetaQuotaState>>) => void;
   setQoderQuota: (updater: QuotaUpdater<Record<string, QoderQuotaState>>) => void;
   setPluginQuota: (updater: QuotaUpdater<Record<string, PluginQuotaState>>) => void;
@@ -74,6 +77,7 @@ export const useQuotaStore = create<QuotaStoreState>((set) => ({
   codexCreditOverageOperations: {},
   devinQuota: {},
   kimiQuota: {},
+  copilotQuota: {},
   metaQuota: {},
   qoderQuota: {},
   pluginQuota: {},
@@ -146,6 +150,8 @@ export const useQuotaStore = create<QuotaStoreState>((set) => ({
     set((state) => ({
       kimiQuota: resolveUpdater(updater, state.kimiQuota),
     })),
+  setCopilotQuota: (updater) =>
+    set((state) => ({ copilotQuota: resolveUpdater(updater, state.copilotQuota) })),
   setMetaQuota: (updater) =>
     set((state) => ({ metaQuota: resolveUpdater(updater, state.metaQuota) })),
   setQoderQuota: (updater) =>
@@ -185,6 +191,7 @@ export const useQuotaStore = create<QuotaStoreState>((set) => ({
           codexQuota: omitNames(state.codexQuota),
           devinQuota: omitNames(state.devinQuota),
           kimiQuota: omitNames(state.kimiQuota),
+          copilotQuota: omitNames(state.copilotQuota),
           metaQuota: omitNames(state.metaQuota),
           qoderQuota: omitNames(state.qoderQuota),
           pluginQuota: omitNames(state.pluginQuota),
@@ -200,6 +207,7 @@ export const useQuotaStore = create<QuotaStoreState>((set) => ({
         codexCreditOverage: {},
         devinQuota: {},
         kimiQuota: {},
+        copilotQuota: {},
         metaQuota: {},
         qoderQuota: {},
         pluginQuota: {},
