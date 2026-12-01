@@ -89,6 +89,7 @@
     "error_unauthorized": "Аутентификация не удалась, ключ управления отсутствует или неверен",
     "error_forbidden": "Доступ запрещён: удалённое управление отключено, ключ управления не настроен или IP временно заблокирован",
     "error_not_found": "Management API v8 не найден. Проверьте адрес сервера и обновите CLIProxyAPI до v8 или новее; API v0 не поддерживается.",
+    "error_legacy_backend": "Этот сервер поддерживает Management API v0, но не v8. Обновите CLIProxyAPI до v8 или новее, чтобы использовать эту страницу управления.",
     "error_server": "Backend не смог обработать запрос управления, проверьте журналы сервера",
     "error_cors": "Блокировка CORS, проверьте конфигурацию сервера",
     "error_ssl": "Ошибка проверки SSL/TLS сертификата"
@@ -120,7 +121,7 @@
     "gateway": "Шлюз",
     "observe": "Наблюдение",
     "control": "Управление",
-    "plugin_pages": "Плагины"
+    "plugin_pages": "Plugins"
   },
   "nav_meta": {
     "dashboard": "Обзор работы",
@@ -440,7 +441,6 @@
     "quota_refresh_hint": "Обновить квоту только для этих учётных данных",
     "quota_refresh_success": "Квота для \"{{name}}\" обновлена",
     "quota_refresh_failed": "Не удалось обновить квоту для \"{{name}}\": {{message}}",
-    "compact_mode_label": "Компактный режим",
     "filter_qoder": "Qoder"
   },
   "antigravity_subscription": {
@@ -518,8 +518,7 @@
     "plan_max": "Max",
     "plan_max5": "Max 5x",
     "plan_max20": "Max 20x",
-    "plan_team": "Team",
-    "extra_usage_user_disabled": "Отключено пользователем"
+    "plan_team": "Team"
   },
   "codex_quota": {
     "title": "Квота Codex",
@@ -742,21 +741,7 @@
     "list_empty_all": "Отключённых моделей пока нет. Выберите провайдера, чтобы начать.",
     "upgrade_required": "Текущая версия CPA не поддерживает отключение OAuth-моделей. Пожалуйста, обновите систему.",
     "upgrade_required_title": "Пожалуйста, обновите CLI Proxy API",
-    "upgrade_required_desc": "Текущая версия сервера не поддерживает получение отключения OAuth-моделей. Обновите CPA (CLI Proxy API) до последней версии и повторите попытку.",
-    "description": "Отключения моделей по провайдерам отображаются карточками; нажмите карточку, чтобы изменить или удалить. Поддерживаются шаблоны *. Область зависит от фильтра файлов авторизации.",
-    "add": "Добавить отключение",
-    "add_title": "Добавление отключения моделей для провайдера",
-    "edit_title": "Редактирование отключения моделей для {{provider}}",
-    "provider_label": "Провайдер",
-    "provider_placeholder": "например: codex / openai",
-    "provider_hint": "По умолчанию используется текущий фильтр; выберите существующего провайдера или введите новое имя.",
-    "save": "Сохранить/обновить",
-    "delete": "Удалить провайдера",
-    "delete_confirm": "Удалить отключение моделей для {{provider}}?",
-    "delete_success": "Отключение моделей провайдера удалено",
-    "delete_failed": "Не удалось удалить отключение моделей",
-    "model_count": "Отключено моделей: {{count}}",
-    "provider_required": "Сначала укажите провайдера"
+    "upgrade_required_desc": "Текущая версия сервера не поддерживает получение отключения OAuth-моделей. Обновите CPA (CLI Proxy API) до последней версии и повторите попытку."
   },
   "excluded_models": {
     "trigger_summary": "Исключено: {{excluded}} · доступно: {{available}}",
@@ -836,25 +821,7 @@
     "view_mode_list": "Список",
     "upgrade_required": "Эта функция требует более новой версии CLI Proxy API (CPA). Обновите систему.",
     "upgrade_required_title": "Пожалуйста, обновите CLI Proxy API",
-    "upgrade_required_desc": "Текущая версия сервера не поддерживает API псевдонимов моделей OAuth. Обновите CLI Proxy API (CPA) до последней версии.",
-    "edit_title": "Редактирование псевдонимов моделей {{provider}}",
-    "mapping_hint": "Выберите исходную модель и укажите псевдоним для клиентов.",
-    "add": "Добавить псевдоним",
-    "add_title": "Добавление псевдонимов моделей провайдера",
-    "provider_label": "Провайдер",
-    "provider_placeholder": "например: codex / vertex",
-    "provider_hint": "По умолчанию используется текущий фильтр; выберите существующего провайдера или введите новое имя.",
-    "alias_label": "Псевдонимы моделей",
-    "save": "Сохранить/обновить",
-    "delete_confirm": "Удалить псевдонимы моделей для {{provider}}?",
-    "delete_link_title": "Убрать сопоставление",
-    "delete_link_confirm": "Удалить сопоставление из <code>{{sourceModel}}</code> ({{provider}}) к псевдониму <code>{{alias}}</code>?",
-    "delete_alias_title": "Удалить псевдоним",
-    "delete_alias_confirm": "Удалить псевдоним <code>{{alias}}</code> и все связанные сопоставления?",
-    "delete_success": "Псевдонимы моделей удалены",
-    "delete_failed": "Не удалось удалить псевдонимы моделей",
-    "model_count": "Количество псевдонимов: {{count}}",
-    "provider_required": "Сначала укажите провайдера"
+    "upgrade_required_desc": "Текущая версия сервера не поддерживает API псевдонимов моделей OAuth. Обновите CLI Proxy API (CPA) до последней версии."
   },
   "model_rules": {
     "section_label": "Правила моделей",
@@ -1061,53 +1028,7 @@
     "login_proxy_invalid": "Недопустимый URL прокси. Укажите http, https, socks5 или socks5h с хостом (для socks5 нужен порт), без пути и параметров запроса.",
     "login_proxy_in_use": "Вход выполняется через прокси",
     "sign_up_prompt": "Нет аккаунта?",
-    "copied": "Скопировано",
-    "qoder_oauth_title": "Qoder OAuth",
-    "qoder_oauth_button": "Начать вход Qoder",
-    "qoder_oauth_hint": "Выполните вход в Qoder через поток авторизации устройства, затем автоматически сохраните учётные данные.",
-    "qoder_oauth_url_label": "URL авторизации:",
-    "qoder_open_link": "Открыть ссылку",
-    "qoder_copy_link": "Скопировать ссылку",
-    "qoder_oauth_status_waiting": "Ожидание аутентификации...",
-    "qoder_oauth_status_success": "Аутентификация успешна!",
-    "qoder_oauth_status_error": "Ошибка аутентификации:",
-    "qoder_oauth_start_error": "Не удалось запустить Qoder OAuth:",
-    "kilo_oauth_title": "Kilo OAuth",
-    "kilo_oauth_button": "Начать вход Kilo",
-    "kilo_oauth_url_label": "URL авторизации:",
-    "kilo_open_link": "Открыть ссылку",
-    "kilo_copy_link": "Скопировать ссылку",
-    "kilo_oauth_status_waiting": "Ожидание аутентификации...",
-    "kilo_oauth_status_success": "Аутентификация успешна!",
-    "kilo_oauth_status_error": "Ошибка аутентификации:",
-    "kilo_oauth_start_error": "Не удалось запустить Kilo OAuth:",
-    "github_oauth_title": "GitHub Copilot OAuth",
-    "github_oauth_button": "Начать вход GitHub Copilot",
-    "github_oauth_url_label": "URL авторизации:",
-    "github_open_link": "Открыть ссылку",
-    "github_copy_link": "Скопировать ссылку",
-    "github_oauth_status_waiting": "Ожидание аутентификации...",
-    "github_oauth_status_success": "Аутентификация успешна!",
-    "github_oauth_status_error": "Ошибка аутентификации:",
-    "github_oauth_start_error": "Не удалось запустить GitHub Copilot OAuth:",
-    "cursor_oauth_title": "Cursor OAuth",
-    "cursor_oauth_button": "Начать вход Cursor",
-    "cursor_oauth_url_label": "URL авторизации:",
-    "cursor_open_link": "Открыть ссылку",
-    "cursor_copy_link": "Скопировать ссылку",
-    "cursor_oauth_status_waiting": "Ожидание аутентификации...",
-    "cursor_oauth_status_success": "Аутентификация успешна!",
-    "cursor_oauth_status_error": "Ошибка аутентификации:",
-    "cursor_oauth_start_error": "Не удалось запустить Cursor OAuth:",
-    "gitlab_oauth_title": "GitLab Duo OAuth",
-    "gitlab_oauth_button": "Начать вход GitLab",
-    "gitlab_oauth_url_label": "URL авторизации:",
-    "gitlab_open_link": "Открыть ссылку",
-    "gitlab_copy_link": "Скопировать ссылку",
-    "gitlab_oauth_status_waiting": "Ожидание аутентификации...",
-    "gitlab_oauth_status_success": "Аутентификация успешна!",
-    "gitlab_oauth_status_error": "Ошибка аутентификации:",
-    "gitlab_oauth_start_error": "Не удалось запустить GitLab OAuth:"
+    "copied": "Скопировано"
   },
   "stats": {
     "success": "Успех",
@@ -1543,9 +1464,7 @@
           "timeout": "Timeout",
           "stabilize_device": "Стабилизировать профиль устройства",
           "stabilize_device_desc": "Фиксировать OS/Arch и стабилизировать программный отпечаток для учётных данных/API-ключа",
-          "beta_features": "Beta Features",
-          "codex_identity_confuse": "Codex identity-confuse",
-          "codex_identity_confuse_desc": "При fill-first routing или session affinity переопределяет Codex prompt_cache_key и installation identity под выбранную auth-запись"
+          "beta_features": "Beta Features"
         },
         "network": {
           "title": "Сетевые настройки",
@@ -1956,13 +1875,7 @@
     "invalid_json": "Введите корректный JSON",
     "expected_array": "Введите JSON-массив",
     "expected_object": "Введите JSON-объект",
-    "invalid_enum": "Выберите одно из объявленных значений enum",
-    "refresh": "Обновить",
-    "global_status": "Глобальный статус",
-    "global_enabled": "Включено",
-    "global_disabled": "Отключено",
-    "discovered": "Найдено",
-    "effective": "Активно"
+    "invalid_enum": "Выберите одно из объявленных значений enum"
   },
   "plugin_store": {
     "description_show_more": "Показать больше",
@@ -2036,31 +1949,6 @@
     "gate_step1_action": "Я хочу установить этот плагин",
     "gate_step2_action": "Я прочитал и понимаю эти риски",
     "gate_step3_prompt": "Для подтверждения введите «{{token}}» в поле ниже",
-<<<<<<< HEAD
-    "gate_step3_action": "Установить этот плагин",
-    "gate_step3_hint": "Введите точный идентификатор, показанный выше, чтобы включить установку.",
-    "title": "Магазин плагинов",
-    "description": "Просматривайте реестр плагинов, устанавливайте и обновляйте плагины для текущего бэкенда.",
-    "global_status": "Глобальный статус",
-    "global_enabled": "Включено",
-    "global_disabled": "Отключено",
-    "plugins_dir": "Каталог плагинов",
-    "stat_available": "Доступно",
-    "search_placeholder": "Поиск по ID, названию, автору или тегу...",
-    "search_label": "Поиск в магазине плагинов",
-    "filter_label": "Фильтр по статусу установки",
-    "filter_all": "Все",
-    "filter_installed": "Установленные",
-    "filter_not_installed": "Не установленные",
-    "filter_updates": "Обновления",
-    "badge_update": "Доступно обновление",
-    "badge_effective": "Активен",
-    "version_arrow": "v{{from}} → v{{to}}",
-    "manage": "Управлять",
-    "no_matches": "Нет подходящих плагинов",
-    "no_matches_desc": "Нет плагинов, соответствующих текущему поиску или фильтру.",
-    "clear_filters": "Сбросить фильтры"  },
-=======
     "gate_step3_action": "Установить этот плагин"
   },
   "plugin_resource": {
@@ -2072,7 +1960,6 @@
     "empty_src": "URL страницы плагина пуст",
     "empty_src_desc": "Это меню плагина не предоставляет URL встраиваемой страницы."
   },
->>>>>>> v1.29.2
   "system_info": {
     "models_refresh_button": "Обновить список",
     "models_refresh_success": "Список доступных моделей обновлён: {{count}}.",
@@ -2331,15 +2218,15 @@
       "interactions": "Interactions API",
       "codex": "Codex",
       "xai": "xAI",
-      "opencode": "OpenCode Zen",
-      "opencodeGo": "OpenCode Go",
       "claude": "Claude",
       "vertex": "Vertex",
       "openaiCompatibility": "OpenAI-совместимый",
       "apikeyFun": "APIKEY.FUN",
       "fennoAI": "FennoAI",
       "qiniuCloud": "Qiniu Cloud",
-      "kimi": "Kimi"
+      "kimi": "Kimi",
+      "opencode": "OpenCode Zen",
+      "opencodeGo": "OpenCode Go"
     },
     "table": {
       "metrics": {
@@ -2687,48 +2574,6 @@
     "unsupported": "Этот сервер не поддерживает привязку SIWC.",
     "expired": "Сеанс привязки истёк. Начните заново."
   },
-  "qoder_quota": {
-    "title": "Квота Qoder",
-    "empty_title": "Файлы авторизации Qoder отсутствуют",
-    "empty_desc": "Войдите в Qoder, чтобы увидеть оставшуюся квоту.",
-    "idle": "Нажмите, чтобы обновить квоту",
-    "loading": "Загрузка квоты...",
-    "load_failed": "Не удалось загрузить квоту: {{message}}",
-    "empty_data": "Снимок квоты Qoder отсутствует. Обновите файлы авторизации после синхронизации моделей Qoder.",
-    "refresh_button": "Обновить квоту",
-    "fetch_all": "Получить все",
-    "usage_label": "Использование",
-    "remaining_amount": "Осталось {{amount}}",
-    "expires_at": "Истекает {{time}}",
-    "org_resource_remaining": "Остаток ресурса организации",
-    "quota_exceeded": "Квота исчерпана",
-    "unit_default": "credits"
-  },
-  "usage_stats": {
-    "title": "Статистика использования",
-    "subtitle": "Результаты запросов по провайдерам из среды прокси.",
-    "refresh": "Обновить",
-    "last_updated": "Обновлено",
-    "load_failed": "Не удалось загрузить статистику",
-    "total_requests": "Всего запросов",
-    "success": "Успешно",
-    "failure": "Ошибки",
-    "api_breakdown": "API разбивка",
-    "api": "API",
-    "failures": "Ошибки",
-    "no_data": "Нет данных использования",
-    "recent_requests": "Недавние запросы (интервалы по 10 минут)",
-    "credentials": "Учётные данные"
-  },
-  "plugin_resource": {
-    "empty_src": "Plugin page URL is empty",
-    "empty_src_desc": "This plugin menu does not provide an embeddable page URL.",
-    "load_failed": "Failed to load plugin page",
-    "not_found": "Plugin page not found",
-    "not_found_desc": "This plugin page is not declared by the current backend plugin list.",
-    "page_count": "{{count}} pages",
-    "unavailable": "Plugin page unavailable"
-  },
   "sensitive_replacements": {
     "literal_title": "Замена буквального текста",
     "pattern_title": "Замена по регулярным выражениям",
@@ -2752,5 +2597,22 @@
     "remove_pattern": "Удалить правило regex {{row}}",
     "move_up": "Переместить правило regex {{row}} вверх",
     "move_down": "Переместить правило regex {{row}} вниз"
+  },
+  "qoder_quota": {
+    "title": "Квота Qoder",
+    "empty_title": "Файлы авторизации Qoder отсутствуют",
+    "empty_desc": "Войдите в Qoder, чтобы увидеть оставшуюся квоту.",
+    "idle": "Нажмите, чтобы обновить квоту",
+    "loading": "Загрузка квоты...",
+    "load_failed": "Не удалось загрузить квоту: {{message}}",
+    "empty_data": "Снимок квоты Qoder отсутствует. Обновите файлы авторизации после синхронизации моделей Qoder.",
+    "refresh_button": "Обновить квоту",
+    "fetch_all": "Получить все",
+    "usage_label": "Использование",
+    "remaining_amount": "Осталось {{amount}}",
+    "expires_at": "Истекает {{time}}",
+    "org_resource_remaining": "Остаток ресурса организации",
+    "quota_exceeded": "Квота исчерпана",
+    "unit_default": "credits"
   }
 }

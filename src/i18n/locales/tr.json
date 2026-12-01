@@ -89,6 +89,7 @@
     "error_unauthorized": "Kimlik Doğrulama Başarısız. Yönetim Anahtarı Eksik veya Geçersiz",
     "error_forbidden": "Erişim Reddedildi. Uzak Yönetim Kapalı, Yönetim Anahtarı Yapılandırılmamış veya Bu IP Geçici Olarak Yasaklı",
     "error_not_found": "v8 Management API Bulunamadı. Sunucu Adresini Kontrol Et ve CLIProxyAPI Sürümünü v8 veya Sonrasına Yükselt. v0 Desteklenmiyor.",
+    "error_legacy_backend": "Bu Arka Uç v0 Management API Kabul Ediyor ama v8 Sunmuyor. Bu Yönetim Sayfasını Kullanmak için CLIProxyAPI Sürümünü v8 veya Sonrasına Yükselt.",
     "error_server": "Arka Uç Yönetim İsteğini İşlerken Başarısız Oldu. Sunucu Günlüklerini Kontrol Et",
     "error_cors": "Çapraz Kökenli İstek Engellendi. Sunucu Yapılandırmasını Kontrol Et",
     "error_ssl": "SSL/TLS Sertifika Doğrulaması Başarısız"
@@ -112,8 +113,8 @@
     "config_management": "Yapılandırma Paneli",
     "logs": "Günlük Görüntüleyici",
     "system_info": "Yönetim Merkezi Bilgisi",
-    "usage_statistics": "Kullanım İstatistikleri",
-    "plugin_store": "Eklenti Mağazası"
+    "plugin_store": "Eklenti Mağazası",
+    "usage_statistics": "Kullanım İstatistikleri"
   },
   "nav_groups": {
     "operate": "İşlet",
@@ -134,8 +135,8 @@
     "logs": "İstek İzleme",
     "config_management": "Ağ Geçidi Yapılandırması",
     "system_info": "Çalışma Zamanı ve Tanılama",
-    "usage_statistics": "İstek ve Token Kullanımı",
-    "plugin_store": "Eklentileri Keşfet ve Kur"
+    "plugin_store": "Eklentileri Keşfet ve Kur",
+    "usage_statistics": "İstek ve Token Kullanımı"
   },
   "dashboard": {
     "hero_verdict_good": "Tüm Sistemler Dengede",
@@ -436,7 +437,6 @@
     "quota_refresh_hint": "Yalnızca Bu Kimlik Bilgisinin Kotasını Yenile",
     "quota_refresh_success": "“{{name}}” için Kota Yenilendi",
     "quota_refresh_failed": "“{{name}}” için Kota Yenilenemedi: {{message}}",
-    "compact_mode_label": "Sıkışık Mod",
     "filter_qoder": "Qoder"
   },
   "antigravity_subscription": {
@@ -527,8 +527,7 @@
     "plan_max": "Max",
     "plan_max5": "Max 5x",
     "plan_max20": "Max 20x",
-    "plan_team": "Team",
-    "extra_usage_user_disabled": "Kullanıcı Tarafından Devre Dışı"
+    "plan_team": "Team"
   },
   "codex_quota": {
     "title": "Codex Kotası",
@@ -738,21 +737,7 @@
     "list_empty_all": "Henüz Devre Dışı Model Yok. Başlamak için Bir Sağlayıcı Seç.",
     "upgrade_required": "Geçerli CPA Sürümü OAuth Model Devre Dışı Bırakmayı Desteklemiyor. Lütfen Yükselt.",
     "upgrade_required_title": "Lütfen CLIProxyAPI Sürümünü Yükselt",
-    "upgrade_required_desc": "Geçerli Sunucu Sürümü OAuth Model Devre Dışı Bırakmayı Getirmeyi Desteklemiyor. En Son CPA (CLIProxyAPI) Sürümüne Yükselt ve Yeniden Dene.",
-    "description": "Sağlayıcı Başına Model Devre Dışı Bırakma Kartlarla Gösterilir. Düzenlemek veya Silmek için Karta Tıkla. * Jokerleri Desteklenir. Kapsam Kimlik Dosyası Süzgecini İzler.",
-    "add": "Devre Dışı Bırakma Ekle",
-    "add_title": "Sağlayıcı Model Devre Dışı Bırakması Ekle",
-    "edit_title": "{{provider}} için Model Devre Dışı Bırakmayı Düzenle",
-    "provider_label": "Sağlayıcı",
-    "provider_placeholder": "Ör. codex / openai",
-    "provider_hint": "Varsayılan Olarak Geçerli Süzgeç Kullanılır. Var Olan Bir Sağlayıcı Seç veya Yeni Bir Ad Yaz.",
-    "save": "Kaydet/Güncelle",
-    "delete": "Sağlayıcıyı Sil",
-    "delete_confirm": "{{provider}} için Model Devre Dışı Bırakma Silinsin Mi?",
-    "delete_success": "Sağlayıcı Model Devre Dışı Bırakması Kaldırıldı",
-    "delete_failed": "Model Devre Dışı Bırakma Silinemedi",
-    "model_count": "{{count}} Model Devre Dışı",
-    "provider_required": "Lütfen Önce Bir Sağlayıcı Gir"
+    "upgrade_required_desc": "Geçerli Sunucu Sürümü OAuth Model Devre Dışı Bırakmayı Getirmeyi Desteklemiyor. En Son CPA (CLIProxyAPI) Sürümüne Yükselt ve Yeniden Dene."
   },
   "excluded_models": {
     "trigger_summary": "{{excluded}} Hariç · {{available}} Kullanılabilir",
@@ -832,25 +817,7 @@
     "view_mode_list": "Liste",
     "upgrade_required": "Bu Özellik Daha Yeni Bir CLIProxyAPI (CPA) Sürümü Gerektirir. Lütfen Yükselt.",
     "upgrade_required_title": "Lütfen CLIProxyAPI Sürümünü Yükselt",
-    "upgrade_required_desc": "Geçerli Sunucu OAuth Model Takma Adları API Değerini Desteklemiyor. En Son CLIProxyAPI (CPA) Sürümüne Yükselt.",
-    "edit_title": "{{provider}} için Model Takma Adlarını Düzenle",
-    "mapping_hint": "Bir Kaynak Model Seç, Sonra İstemcilerinin Kullanacağı Takma Adı Gir.",
-    "add": "Takma Ad Ekle",
-    "add_title": "Sağlayıcı Model Takma Adları Ekle",
-    "provider_label": "Sağlayıcı",
-    "provider_placeholder": "Ör. codex / vertex",
-    "provider_hint": "Varsayılan Olarak Geçerli Süzgeç Kullanılır. Var Olan Bir Sağlayıcı Seç veya Yeni Bir Ad Yaz.",
-    "alias_label": "Model Takma Adları",
-    "save": "Kaydet/Güncelle",
-    "delete_confirm": "{{provider}} için Model Takma Adları Silinsin Mi?",
-    "delete_link_title": "Eşlemeyi Kaldır",
-    "delete_link_confirm": "<code>{{sourceModel}}</code> ({{provider}}) Eşlemesi <code>{{alias}}</code> Takma Adından Kaldırılsın Mı?",
-    "delete_alias_title": "Takma Adı Sil",
-    "delete_alias_confirm": "<code>{{alias}}</code> Takma Adı ve İlişkili Tüm Modellerin Eşlemesi Silinsin Mi?",
-    "delete_success": "Model Takma Adları Kaldırıldı",
-    "delete_failed": "Model Takma Adları Silinemedi",
-    "model_count": "{{count}} Takma Ad",
-    "provider_required": "Lütfen Önce Bir Sağlayıcı Gir"
+    "upgrade_required_desc": "Geçerli Sunucu OAuth Model Takma Adları API Değerini Desteklemiyor. En Son CLIProxyAPI (CPA) Sürümüne Yükselt."
   },
   "model_rules": {
     "section_label": "Model Kuralları",
@@ -1047,53 +1014,7 @@
     "login_proxy_invalid": "Geçersiz proxy URL'si. Bir ana bilgisayarla birlikte http, https, socks5 veya socks5h kullanın (socks5 için port gerekir); yol veya sorgu eklemeyin.",
     "login_proxy_in_use": "Giriş proxy üzerinden yapılıyor",
     "sign_up_prompt": "Henüz Hesap Yok Mu?",
-    "copied": "Kopyalandı",
-    "qoder_oauth_title": "Qoder OAuth",
-    "qoder_oauth_button": "Qoder Girişini Başlat",
-    "qoder_oauth_hint": "Cihaz yetkilendirmesiyle Qoder'a giriş yap ve kimlik bilgilerini otomatik kaydet.",
-    "qoder_oauth_url_label": "Yetkilendirme URL'si:",
-    "qoder_open_link": "Bağlantıyı Aç",
-    "qoder_copy_link": "Bağlantıyı Kopyala",
-    "qoder_oauth_status_waiting": "Kimlik Doğrulama Bekleniyor...",
-    "qoder_oauth_status_success": "Kimlik Doğrulama Başarılı!",
-    "qoder_oauth_status_error": "Kimlik Doğrulama Başarısız:",
-    "qoder_oauth_start_error": "Qoder OAuth Başlatılamadı:",
-    "kilo_oauth_title": "Kilo OAuth",
-    "kilo_oauth_button": "Kilo Girişini Başlat",
-    "kilo_oauth_url_label": "Yetkilendirme URL'si:",
-    "kilo_open_link": "Bağlantıyı Aç",
-    "kilo_copy_link": "Bağlantıyı Kopyala",
-    "kilo_oauth_status_waiting": "Kimlik Doğrulama Bekleniyor...",
-    "kilo_oauth_status_success": "Kimlik Doğrulama Başarılı!",
-    "kilo_oauth_status_error": "Kimlik Doğrulama Başarısız:",
-    "kilo_oauth_start_error": "Kilo OAuth Başlatılamadı:",
-    "github_oauth_title": "GitHub Copilot OAuth",
-    "github_oauth_button": "GitHub Copilot Girişini Başlat",
-    "github_oauth_url_label": "Yetkilendirme URL'si:",
-    "github_open_link": "Bağlantıyı Aç",
-    "github_copy_link": "Bağlantıyı Kopyala",
-    "github_oauth_status_waiting": "Kimlik Doğrulama Bekleniyor...",
-    "github_oauth_status_success": "Kimlik Doğrulama Başarılı!",
-    "github_oauth_status_error": "Kimlik Doğrulama Başarısız:",
-    "github_oauth_start_error": "GitHub Copilot OAuth Başlatılamadı:",
-    "cursor_oauth_title": "Cursor OAuth",
-    "cursor_oauth_button": "Cursor Girişini Başlat",
-    "cursor_oauth_url_label": "Yetkilendirme URL'si:",
-    "cursor_open_link": "Bağlantıyı Aç",
-    "cursor_copy_link": "Bağlantıyı Kopyala",
-    "cursor_oauth_status_waiting": "Kimlik Doğrulama Bekleniyor...",
-    "cursor_oauth_status_success": "Kimlik Doğrulama Başarılı!",
-    "cursor_oauth_status_error": "Kimlik Doğrulama Başarısız:",
-    "cursor_oauth_start_error": "Cursor OAuth Başlatılamadı:",
-    "gitlab_oauth_title": "GitLab Duo OAuth",
-    "gitlab_oauth_button": "GitLab Girişini Başlat",
-    "gitlab_oauth_url_label": "Yetkilendirme URL'si:",
-    "gitlab_open_link": "Bağlantıyı Aç",
-    "gitlab_copy_link": "Bağlantıyı Kopyala",
-    "gitlab_oauth_status_waiting": "Kimlik Doğrulama Bekleniyor...",
-    "gitlab_oauth_status_success": "Kimlik Doğrulama Başarılı!",
-    "gitlab_oauth_status_error": "Kimlik Doğrulama Başarısız:",
-    "gitlab_oauth_start_error": "GitLab OAuth Başlatılamadı:"
+    "copied": "Kopyalandı"
   },
   "stats": {
     "success": "Başarılı",
@@ -1529,9 +1450,7 @@
           "timeout": "Zaman Aşımı",
           "stabilize_device": "Aygıt Profilini Sabitle",
           "stabilize_device_desc": "OS/Arch Değerlerini Sabitle ve Yazılım Parmak İzini Kimlik Bilgisi/API Anahtarı Başına Kararlı Tut",
-          "beta_features": "Beta Özellikleri",
-          "codex_identity_confuse": "Codex Kimliğini Gizle",
-          "codex_identity_confuse_desc": "fill-first veya oturum bağlılığı kullanıldığında Codex prompt_cache_key ve kurulum kimliğini seçilen kimlik bilgisine göre yeniden eşleştir."
+          "beta_features": "Beta Özellikleri"
         },
         "network": {
           "title": "Ağ Yapılandırması",
@@ -1942,13 +1861,7 @@
     "invalid_json": "Geçerli JSON Gir",
     "expected_array": "Bir JSON Dizisi Gir",
     "expected_object": "Bir JSON Nesnesi Gir",
-    "invalid_enum": "Bildirilen Enum Değerlerinden Birini Seç",
-    "refresh": "Yenile",
-    "global_status": "Genel Durum",
-    "global_enabled": "Etkin",
-    "global_disabled": "Devre Dışı",
-    "discovered": "Keşfedilen",
-    "effective": "Geçerli"
+    "invalid_enum": "Bildirilen Enum Değerlerinden Birini Seç"
   },
   "plugin_store": {
     "description_show_more": "Daha Fazla Göster",
@@ -2022,29 +1935,8 @@
     "gate_step1_action": "Bu Eklentiyi Kurmak İstiyorum",
     "gate_step2_action": "Bu Riskleri Okudum ve Anlıyorum",
     "gate_step3_prompt": "Onaylamak için Aşağıdaki Kutuya \"{{token}}\" Yaz",
-    "gate_step3_action": "Bu Eklentiyi Kur",
-    "gate_step3_hint": "Kurulumu Etkinleştirmek için Yukarıda Gösterilen Tam Tanımlayıcıyı Gir.",
-    "title": "Eklenti Mağazası",
-    "description": "Eklenti Kaydına Göz At. Sonra Geçerli Arka Uç için Eklenti Kur veya Güncelle.",
-    "global_status": "Genel Durum",
-    "global_enabled": "Etkin",
-    "global_disabled": "Devre Dışı",
-    "plugins_dir": "Eklenti Dizini",
-    "stat_available": "Kullanılabilir",
-    "search_placeholder": "Eklenti Kimliği, Adı, Yazarı veya Etiketi Ara...",
-    "search_label": "Eklenti Mağazasında Ara",
-    "filter_label": "Kurulum Durumuna Göre Süz",
-    "filter_all": "Tümü",
-    "filter_installed": "Kurulu",
-    "filter_not_installed": "Kurulu Değil",
-    "filter_updates": "Güncellemeler",
-    "badge_update": "Güncelleme Var",
-    "badge_effective": "Geçerli",
-    "version_arrow": "v{{from}} → v{{to}}",
-    "manage": "Yönet",
-    "no_matches": "Eşleşen Eklenti Yok",
-    "no_matches_desc": "Geçerli Arama veya Süzgeçle Eşleşen Eklenti Yok.",
-    "clear_filters": "Süzgeçleri Temizle"  },
+    "gate_step3_action": "Bu Eklentiyi Kur"
+  },
   "plugin_resource": {
     "page_count": "{{count}} Sayfa",
     "load_failed": "Eklenti Sayfası Yüklenemedi",
@@ -2308,15 +2200,15 @@
       "interactions": "Interactions API",
       "codex": "Codex",
       "xai": "xAI",
-      "opencode": "OpenCode Zen",
-      "opencodeGo": "OpenCode Go",
       "claude": "Claude",
       "vertex": "Vertex",
       "openaiCompatibility": "OpenAI Uyumlu",
       "apikeyFun": "APIKEY.FUN",
       "fennoAI": "FennoAI",
       "qiniuCloud": "Qiniu Cloud",
-      "kimi": "Kimi"
+      "kimi": "Kimi",
+      "opencode": "OpenCode Zen",
+      "opencodeGo": "OpenCode Go"
     },
     "table": {
       "metrics": {
@@ -2664,39 +2556,6 @@
     "unsupported": "Bu Arka Uç SIWC Bağlamayı Desteklemiyor.",
     "expired": "Bağlama Oturumunun Süresi Doldu. Lütfen Yeniden Başla."
   },
-  "qoder_quota": {
-    "title": "Qoder Kotası",
-    "empty_title": "Qoder Kimlik Dosyası Yok",
-    "empty_desc": "Kalan kotayı görmek için Qoder'a giriş yap.",
-    "idle": "Kotayı yenilemek için tıkla",
-    "loading": "Kota Yükleniyor...",
-    "load_failed": "Kota yüklenemedi: {{message}}",
-    "empty_data": "Qoder kota verisi yok. Qoder modelleri eşitlendikten sonra kimlik dosyalarını yenile.",
-    "refresh_button": "Kotayı Yenile",
-    "fetch_all": "Tümünü Getir",
-    "usage_label": "Kullanım",
-    "remaining_amount": "Kalan {{amount}}",
-    "expires_at": "Bitiş {{time}}",
-    "org_resource_remaining": "Kalan Kuruluş Kaynağı",
-    "quota_exceeded": "Kota Aşıldı",
-    "unit_default": "kredi"
-  },
-  "usage_stats": {
-    "title": "Kullanım İstatistikleri",
-    "subtitle": "Proxy çalışma zamanından sağlayıcı başına istek sonuçları.",
-    "refresh": "Yenile",
-    "last_updated": "Son Güncelleme",
-    "load_failed": "Kullanım istatistikleri yüklenemedi",
-    "total_requests": "Toplam İstek",
-    "success": "Başarılı",
-    "failure": "Başarısız",
-    "api_breakdown": "API Dağılımı",
-    "api": "API",
-    "failures": "Hatalar",
-    "no_data": "Kullanım verisi yok",
-    "recent_requests": "Son İstekler (10 dakikalık aralıklar)",
-    "credentials": "Kimlik Bilgileri"
-  },
   "sensitive_replacements": {
     "literal_title": "Düz metin değiştirmeleri",
     "pattern_title": "Düzenli ifade değiştirmeleri",
@@ -2720,5 +2579,22 @@
     "remove_pattern": "{{row}}. regex satırını sil",
     "move_up": "{{row}}. regex satırını yukarı taşı",
     "move_down": "{{row}}. regex satırını aşağı taşı"
+  },
+  "qoder_quota": {
+    "title": "Qoder Kotası",
+    "empty_title": "Qoder Kimlik Dosyası Yok",
+    "empty_desc": "Kalan kotayı görmek için Qoder'a giriş yap.",
+    "idle": "Kotayı yenilemek için tıkla",
+    "loading": "Kota Yükleniyor...",
+    "load_failed": "Kota yüklenemedi: {{message}}",
+    "empty_data": "Qoder kota verisi yok. Qoder modelleri eşitlendikten sonra kimlik dosyalarını yenile.",
+    "refresh_button": "Kotayı Yenile",
+    "fetch_all": "Tümünü Getir",
+    "usage_label": "Kullanım",
+    "remaining_amount": "Kalan {{amount}}",
+    "expires_at": "Bitiş {{time}}",
+    "org_resource_remaining": "Kalan Kuruluş Kaynağı",
+    "quota_exceeded": "Kota Aşıldı",
+    "unit_default": "kredi"
   }
 }
