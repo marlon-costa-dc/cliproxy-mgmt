@@ -112,11 +112,12 @@ export function useProviderRecentRequests(options: UseProviderRecentRequestsOpti
   const [usageState, setUsageState] = useState(() => ({
     cache,
     value: cache.cachedUsageByProvider,
+    sampledAt: cache.cachedAt,
   }));
   const [loadingState, setLoadingState] = useState(() => ({ cache, value: false }));
 
   const setUsageForCurrentScope = useCallback(
-    (value: ProviderRecentRequests) => setUsageState({ cache, value }),
+    (value: ProviderRecentRequests) => setUsageState({ cache, value, sampledAt: cache.cachedAt }),
     [cache]
   );
 
@@ -183,6 +184,7 @@ export function useProviderRecentRequests(options: UseProviderRecentRequestsOpti
 
   return {
     usageByProvider: enabled ? usageByProvider : EMPTY_USAGE_BY_PROVIDER,
+    sampledAt: usageState.cache === cache ? usageState.sampledAt : cache.cachedAt,
     isLoading: enabled ? isLoading : false,
     loadRecentRequests,
     refreshRecentRequests,

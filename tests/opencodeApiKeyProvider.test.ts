@@ -16,23 +16,27 @@ import { apiClient } from '@/services/api/client';
 import { providersApi } from '@/services/api/providers';
 import { normalizeConfigResponse } from '@/services/api/transformers';
 
-const originalGet = apiClient.get;
-const originalPut = apiClient.put;
-afterEach(() => {
-  apiClient.get = originalGet;
-  apiClient.put = originalPut;
-});
+const { getRaw, put, captureConnection } = apiClient;
+afterEach(() => Object.assign(apiClient, { getRaw, put, captureConnection }));
 
 function backend(family: 'opencode' | 'opencode-go', groups: Record<string, unknown>[]) {
   let state = structuredClone(groups);
-  apiClient.get = (async (url: string) => {
+  let version = 1;
+  const etag = () => `"v${version}"`;
+  apiClient.captureConnection = () => apiClient;
+  apiClient.getRaw = (async (url: string) => {
     expect(url).toBe('/config');
-    return { 'api-keys': { [family]: structuredClone(state) } };
-  }) as typeof apiClient.get;
-  apiClient.put = (async (url: string, data: unknown) => {
+    return {
+      data: { 'api-keys': { [family]: structuredClone(state) } },
+      headers: { etag: etag() },
+    };
+  }) as typeof getRaw;
+  apiClient.put = (async (url: string, data: unknown, config: { headers: object }) => {
     expect(url).toBe(`/config/api-keys/${family}`);
+    expect(config.headers).toEqual({ 'If-Match': etag() });
     state = structuredClone(data as Record<string, unknown>[]);
-  }) as typeof apiClient.put;
+    version++;
+  }) as typeof put;
   return () => state;
 }
 
