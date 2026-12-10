@@ -101,6 +101,9 @@ export function OAuthPage() {
     icon: iconOf(card),
   });
 
+  const signInNoteOf = (card: OAuthProviderCard) =>
+    card.kind === 'builtin' && card.signInNoteKey ? t(card.signInNoteKey) : undefined;
+
   const sponsorOf = (card: OAuthProviderCard) =>
     isSponsor(card)
       ? { url: card.sponsor.signUpUrl, label: t('auth_login.kimi_sign_up_button') }
@@ -137,6 +140,11 @@ export function OAuthPage() {
   };
 
   const viewAuthFiles = () => navigate('/auth-files');
+
+  const configureProvider = (fieldId: string) => {
+    closeDialog();
+    void navigate(`/config?field=${encodeURIComponent(fieldId)}`);
+  };
 
   const dialogCard =
     dialog?.kind === 'oauth' ? providerCards.find((card) => card.id === dialog.id) : undefined;
@@ -239,12 +247,14 @@ export function OAuthPage() {
           state={flows.states[dialogCard.id] ?? {}}
           text={(suffix) => flows.providerText(dialogCard.id, suffix)}
           supportsCallback={supportsManualCallback(dialogCard)}
+          signInNote={signInNoteOf(dialogCard)}
           sponsor={sponsorOf(dialogCard)}
           onStart={() => void flows.startAuth(dialogCard.id)}
           onCancel={() => void flows.cancelAuth(dialogCard.id)}
           onCallbackChange={(value) => flows.setCallbackInput(dialogCard.id, value)}
           onCallbackSubmit={() => void flows.submitCallback(dialogCard.id)}
           onViewAuthFiles={viewAuthFiles}
+          onConfigure={configureProvider}
           onClose={closeDialog}
         />
       )}

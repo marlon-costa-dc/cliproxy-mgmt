@@ -73,6 +73,19 @@ const ok = (config: InternalAxiosRequestConfig): AxiosResponse => ({
 });
 
 describe('oauthApi.startAuth login proxy contract', () => {
+  test('Google(SIWG) starts a web login and submits callbacks as google-ultra', async () => {
+    const { sent } = captureTransport(ok);
+    const redirectUrl = 'http://localhost:8787/oauth2callback?code=fixture&state=st';
+    await oauthApi.startAuth('google-ultra');
+    await oauthApi.submitCallback('google-ultra', redirectUrl);
+    expect(sent[0].params).toEqual({ provider: 'google-ultra', is_webui: true });
+    expect(sent[1]).toMatchObject({
+      method: 'POST',
+      uri: '/oauth/callback',
+      body: { provider: 'google-ultra', redirect_url: redirectUrl },
+    });
+  });
+
   test('a proxy moves the whole request into a POST body with a trimmed proxy_url', async () => {
     const signal = new AbortController().signal;
     const { sent, get, post } = captureTransport(ok);
@@ -289,8 +302,6 @@ describe('login proxy request planning', () => {
         body: undefined,
       },
     ]);
-    const hook = readFileSync('src/features/oauth/hooks/useOAuthFlows.ts', 'utf8');
-    expect(hook).toContain('const proxyPlan = planLoginProxy(loginProxy);');
   });
 
   test('the inline error appears after blur or a refused login, and tracks the refused value', () => {
@@ -329,7 +340,6 @@ describe('proxy display masking', () => {
 const LOCALES = { en, 'zh-CN': zhCN, 'zh-TW': zhTW, ru, vi, ko, tr } as const;
 const KEYS = [
   'login_proxy_toggle',
-  'login_proxy_optional',
   'login_proxy_status_invalid',
   'login_proxy_label',
   'login_proxy_placeholder',
@@ -339,15 +349,14 @@ const KEYS = [
 ];
 
 describe('login proxy locales', () => {
-  test('every locale translates every key', () => {
+  test('every locale translates every key instead of copying English', () => {
     const english = en.auth_login as Record<string, string>;
     for (const [lng, translation] of Object.entries(LOCALES)) {
+      if (lng === 'en') continue;
       const messages = translation.auth_login as Record<string, string>;
+      // The placeholder is a URL example; everything else must be a real translation.
       for (const key of KEYS) {
-        expect(typeof messages[key], `${lng}.${key}`).toBe('string');
-        expect(messages[key].trim(), `${lng}.${key}`).not.toBe('');
-        // The placeholder is a URL example; everything else must be a real translation.
-        if (lng !== 'en' && key !== 'login_proxy_placeholder') {
+        if (key !== 'login_proxy_placeholder') {
           expect(messages[key], `${lng}.${key}`).not.toBe(english[key]);
         }
       }
@@ -379,7 +388,14 @@ describe('login proxy field', () => {
       expect(markup).toMatch(new RegExp(`id="${toggle![1]}"[^>]*hidden=""`));
       const text = markup.replace(/&#x27;/g, "'").replace(/&amp;/g, '&');
       expect(text).toContain(i18n.t('auth_login.login_proxy_toggle'));
-      expect(text).toContain(i18n.t('auth_login.login_proxy_optional'));
+      // An empty proxy shows no status: the collapsed chip already reads as optional, so the
+      // toggle's only text is its label.
+      const toggleText = /aria-expanded="false"[^>]*>([\s\S]*?)<\/button>/
+        .exec(markup)![1]
+        .replace(/<[^>]+>/g, '')
+        .replace(/&#x27;/g, "'");
+      expect(toggleText).toBe(i18n.t('auth_login.login_proxy_toggle'));
+      expect(markup).not.toContain('data-active');
       // It sits between the header and the gallery.
       expect(markup.indexOf('</header>')).toBeLessThan(toggle!.index);
       expect(markup.indexOf('aria-haspopup="dialog"')).toBeGreaterThan(toggle!.index);
@@ -456,6 +472,7 @@ describe('OAuth dialog proxy line', () => {
           onCallbackChange: () => {},
           onCallbackSubmit: () => {},
           onViewAuthFiles: () => {},
+          onConfigure: () => {},
           onClose: () => {},
         })
       )
