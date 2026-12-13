@@ -3,8 +3,6 @@ name: Sync Fork Release Tag
 on:
   push:
     branches: [dc-use]
-  schedule:
-    - cron: '47 * * * *'
   workflow_dispatch:
     inputs:
       dry_run:
