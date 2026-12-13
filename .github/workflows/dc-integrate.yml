@@ -1,8 +1,6 @@
 name: Integrate mirrors into dc-use
 
 on:
-  schedule:
-    - cron: '37 6 * * *'
   workflow_dispatch:
     inputs:
       dry_run:
