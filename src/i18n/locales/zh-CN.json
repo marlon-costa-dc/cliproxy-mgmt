@@ -120,7 +120,9 @@
     "plugins": "插件",
     "config_management": "配置面板",
     "logs": "日志",
-    "system_info": "系统信息"
+    "system_info": "系统信息",
+    "plugin_store": "插件商店",
+    "usage_statistics": "使用统计"
   },
   "nav_groups": {
     "operate": "运行",
@@ -140,7 +142,9 @@
     "plugins": "安装、更新与配置",
     "logs": "请求追踪与排查",
     "config_management": "网关基础配置",
-    "system_info": "运行与诊断信息"
+    "system_info": "运行与诊断信息",
+    "plugin_store": "发现并安装插件",
+    "usage_statistics": "请求与 Token 用量"
   },
   "dashboard": {
     "hero_verdict_good": "运行平稳",
@@ -439,7 +443,8 @@
     "quota_refresh_single": "刷新额度",
     "quota_refresh_hint": "仅刷新该认证文件的额度",
     "quota_refresh_success": "已刷新 \"{{name}}\" 的额度",
-    "quota_refresh_failed": "刷新 \"{{name}}\" 的额度失败：{{message}}"
+    "quota_refresh_failed": "刷新 \"{{name}}\" 的额度失败：{{message}}",
+    "filter_qoder": "Qoder"
   },
   "antigravity_subscription": {
     "plan_unknown": "未知",
@@ -906,6 +911,38 @@
     "copilot_oauth_status_success": "认证成功",
     "copilot_oauth_status_error": "认证失败:",
     "copilot_oauth_start_error": "启动 GitHub Copilot OAuth 失败:",
+    "kilo_oauth_title": "Kilo Code OAuth",
+    "kilo_oauth_button": "Log in with Kilo Code",
+    "kilo_open_link": "Open Link",
+    "kilo_copy_link": "Copy Link",
+    "kilo_oauth_status_waiting": "Waiting for authentication...",
+    "kilo_oauth_status_success": "Authentication successful!",
+    "kilo_oauth_status_error": "Authentication failed:",
+    "kilo_oauth_start_error": "Failed to start Kilo Code OAuth:",
+    "github_oauth_title": "GitHub Copilot OAuth",
+    "github_oauth_button": "Log in with GitHub Copilot",
+    "github_open_link": "Open Link",
+    "github_copy_link": "Copy Link",
+    "github_oauth_status_waiting": "Waiting for authentication...",
+    "github_oauth_status_success": "Authentication successful!",
+    "github_oauth_status_error": "Authentication failed:",
+    "github_oauth_start_error": "Failed to start GitHub Copilot OAuth:",
+    "cursor_oauth_title": "Cursor OAuth",
+    "cursor_oauth_button": "Log in with Cursor",
+    "cursor_open_link": "Open Link",
+    "cursor_copy_link": "Copy Link",
+    "cursor_oauth_status_waiting": "Waiting for authentication...",
+    "cursor_oauth_status_success": "Authentication successful!",
+    "cursor_oauth_status_error": "Authentication failed:",
+    "cursor_oauth_start_error": "Failed to start Cursor OAuth:",
+    "gitlab_oauth_title": "GitLab Duo OAuth",
+    "gitlab_oauth_button": "Log in with GitLab Duo",
+    "gitlab_open_link": "Open Link",
+    "gitlab_copy_link": "Copy Link",
+    "gitlab_oauth_status_waiting": "Waiting for authentication...",
+    "gitlab_oauth_status_success": "Authentication successful!",
+    "gitlab_oauth_status_error": "Authentication failed:",
+    "gitlab_oauth_start_error": "Failed to start GitLab Duo OAuth:",
     "copilot_oauth_polling_error": "检查认证状态失败:",
     "meta_oauth_title": "Muse (Meta) OAuth",
     "meta_oauth_button": "使用 Muse 登录",
@@ -1477,7 +1514,9 @@
           "timeout": "Timeout",
           "stabilize_device": "稳定设备指纹",
           "stabilize_device_desc": "固定 OS/Arch，并按凭证/API Key 稳定软件指纹",
-          "beta_features": "Beta Features"
+          "beta_features": "Beta Features",
+          "codex_identity_confuse": "Confuse Codex identity",
+          "codex_identity_confuse_desc": "Spoof the Codex client identity on upstream requests."
         },
         "network": {
           "title": "网络配置",
@@ -2234,7 +2273,9 @@
       "apikeyFun": "APIKEY.FUN",
       "fennoAI": "FennoAI",
       "qiniuCloud": "七牛云",
-      "kimi": "Kimi"
+      "kimi": "Kimi",
+      "opencode": "OpenCode Zen",
+      "opencodeGo": "OpenCode Go"
     },
     "table": {
       "metrics": {
@@ -2606,5 +2647,22 @@
     "remove_pattern": "删除第 {{row}} 行正则规则",
     "move_up": "上移第 {{row}} 行正则规则",
     "move_down": "下移第 {{row}} 行正则规则"
+  },
+  "qoder_quota": {
+    "title": "Qoder 额度",
+    "empty_title": "暂无 Qoder 认证",
+    "empty_desc": "登录 Qoder 后即可查看剩余额度。",
+    "idle": "点击此处刷新额度",
+    "loading": "正在加载额度...",
+    "load_failed": "额度获取失败：{{message}}",
+    "empty_data": "暂无 Qoder 额度快照。请在 Qoder 模型同步后刷新认证文件。",
+    "refresh_button": "刷新额度",
+    "fetch_all": "获取全部",
+    "usage_label": "使用量",
+    "remaining_amount": "剩余 {{amount}}",
+    "expires_at": "{{time}} 到期",
+    "org_resource_remaining": "组织资源剩余",
+    "quota_exceeded": "额度已用尽",
+    "unit_default": "credits"
   }
 }

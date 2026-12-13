@@ -15,6 +15,7 @@ import { ClaudeQuotaBody } from '@/features/quota/providers/claude/ClaudeQuotaBo
 import { CodexQuotaBody } from '@/features/quota/providers/codex/CodexQuotaBody';
 import { QUOTA_CLASS_KEYS, bindQuotaClasses } from '@/features/quota/types';
 import type { ClaudeQuotaState, CodexQuotaState } from '@/types';
+import { markupText } from './markupText';
 
 const classes = bindQuotaClasses(
   Object.fromEntries(QUOTA_CLASS_KEYS.map((key) => [key, key])),
@@ -125,17 +126,25 @@ describe('stacked height measurements', () => {
 });
 
 describe('stored layout choice', () => {
-  const originalWindow = globalThis.window;
+  const originalWindow = Object.getOwnPropertyDescriptor(globalThis, 'window');
   afterEach(() => {
-    globalThis.window = originalWindow;
+    if (originalWindow) {
+      Object.defineProperty(globalThis, 'window', originalWindow);
+    } else {
+      delete (globalThis as { window?: unknown }).window;
+    }
   });
   const withStorage = (getItem: (key: string) => string | null, store?: Map<string, string>) => {
-    globalThis.window = {
-      localStorage: {
-        getItem,
-        setItem: (key: string, value: string) => store?.set(key, value),
-      },
-    } as unknown as Window & typeof globalThis;
+    Object.defineProperty(globalThis, 'window', {
+      configurable: true,
+      writable: true,
+      value: {
+        localStorage: {
+          getItem,
+          setItem: (key: string, value: string) => store?.set(key, value),
+        },
+      } as unknown as Window & typeof globalThis,
+    });
   };
 
   test('reads a valid choice and falls back to Even rows otherwise', () => {
@@ -193,7 +202,7 @@ describe('plan chip marker (kept on Compact glance cards)', () => {
       ...markup.matchAll(
         /<span class="codexPlanItem"( data-quota-plan="")?>(.*?)<\/span><\/span>/g
       ),
-    ].map((m) => ({ plan: Boolean(m[1]), text: m[2].replace(/<[^>]+>/g, ' ').trim() }));
+    ].map((m) => ({ plan: Boolean(m[1]), text: markupText(m[2], ' ').trim() }));
 
   test('Codex marks only the plan, not renewal, credits or manual resets', () => {
     const quota: CodexQuotaState = {

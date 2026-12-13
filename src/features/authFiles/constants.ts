@@ -12,6 +12,11 @@ import iconGrokDark from '@/assets/icons/grok-dark.svg';
 import iconIflow from '@/assets/icons/iflow.svg';
 import iconKimiDark from '@/assets/icons/kimi-dark.svg';
 import iconKimiLight from '@/assets/icons/kimi-light.svg';
+import iconQoder from '@/assets/icons/qoder.svg';
+import iconKilo from '@/assets/icons/kilo.svg';
+import iconCursor from '@/assets/icons/cursor.svg';
+import iconGitlab from '@/assets/icons/gitlab.svg';
+import iconGithub from '@/assets/icons/github.svg';
 import iconQwen from '@/assets/icons/qwen.svg';
 import iconVertex from '@/assets/icons/vertex.svg';
 import type { AuthFileItem, ResolvedTheme, ThemeColors } from '@/types';
@@ -30,7 +35,16 @@ export type AuthFileModelItem = {
 export type AuthFileIconAsset = string | { light: string; dark: string };
 
 export type QuotaProviderType =
-  'antigravity' | 'claude' | 'copilot' | 'codex' | 'devin' | 'kimi' | 'meta' | 'plugin' | 'xai';
+  | 'antigravity'
+  | 'claude'
+  | 'copilot'
+  | 'codex'
+  | 'devin'
+  | 'kimi'
+  | 'meta'
+  | 'qoder'
+  | 'plugin'
+  | 'xai';
 export type AuthFileQuotaFilter = string | null;
 export type OAuthConfigLoadError = 'loading' | 'unsupported' | 'load' | null;
 
@@ -42,6 +56,7 @@ export const QUOTA_PROVIDER_TYPES = new Set<QuotaProviderType>([
   'codex',
   'devin',
   'kimi',
+  'qoder',
   'plugin',
   'xai',
 ]);
@@ -94,6 +109,11 @@ export const AUTH_FILE_ICONS: Record<string, AuthFileIconAsset> = {
   xai: { light: iconGrok, dark: iconGrokDark },
   iflow: iconIflow,
   kimi: { light: iconKimiDark, dark: iconKimiLight },
+  qoder: iconQoder,
+  kilo: iconKilo,
+  cursor: iconCursor,
+  gitlab: iconGitlab,
+  github: iconGithub,
   qwen: iconQwen,
   vertex: iconVertex,
 };

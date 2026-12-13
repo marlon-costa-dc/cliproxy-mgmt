@@ -146,6 +146,7 @@ export function QuotaPage() {
   const kimiQuota = useQuotaStore((state) => state.kimiQuota);
   const copilotQuota = useQuotaStore((state) => state.copilotQuota);
   const metaQuota = useQuotaStore((state) => state.metaQuota);
+  const qoderQuota = useQuotaStore((state) => state.qoderQuota);
   const pluginQuota = useQuotaStore((state) => state.pluginQuota);
   const xaiQuota = useQuotaStore((state) => state.xaiQuota);
 
@@ -159,6 +160,7 @@ export function QuotaPage() {
         kimi: kimiQuota,
         copilot: copilotQuota,
         meta: metaQuota,
+        qoder: qoderQuota,
         plugin: pluginQuota,
         xai: xaiQuota,
       }) as unknown as Record<QuotaProviderType, Record<string, QuotaCardState>>,
@@ -170,6 +172,7 @@ export function QuotaPage() {
       kimiQuota,
       copilotQuota,
       metaQuota,
+      qoderQuota,
       pluginQuota,
       xaiQuota,
     ]

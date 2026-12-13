@@ -9,6 +9,8 @@ const PROVIDER_LABELS: Record<string, string> = {
   meta: 'Muse (Meta)',
   copilot: 'GitHub Copilot',
   xai: 'xAI',
+  opencode: 'OpenCode Zen',
+  'opencode-go': 'OpenCode Go',
   vertex: 'Vertex AI',
   openai: 'OpenAI Compatible',
   'openai-compatibility': 'OpenAI Compatible',

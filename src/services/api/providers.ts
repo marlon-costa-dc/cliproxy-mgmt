@@ -242,6 +242,8 @@ export type ProviderFamily =
   | 'codex'
   | 'meta'
   | 'xai'
+  | 'opencode'
+  | 'opencodeGo'
   | 'claude'
   | 'vertex'
   | 'openai-compatibility';
@@ -263,6 +265,11 @@ const equal = (a: unknown, b: unknown): boolean => {
 const conflict = () =>
   new Error('Provider configuration changed or is ambiguous; refresh and try again.');
 
+// UI brands are camelCase (opencodeGo); the backend wire family is kebab-case
+// (opencode-go). Translate only at the request boundary.
+const wireFamily = (family: ProviderFamily): string =>
+  family === 'opencodeGo' ? 'opencode-go' : family;
+
 export const readProviderGroups = (
   raw: unknown,
   family: ProviderFamily
@@ -270,7 +277,7 @@ export const readProviderGroups = (
   if (!isRecord(raw)) throw conflict();
   if (raw['api-keys'] === undefined) return [];
   if (!isRecord(raw['api-keys'])) throw conflict();
-  const groups = raw['api-keys'][family];
+  const groups = raw['api-keys'][wireFamily(family)];
   if (groups === undefined) return [];
   if (!Array.isArray(groups) || !groups.every((g) => isRecord(g) && Array.isArray(g.keys)))
     throw conflict();
@@ -317,7 +324,7 @@ const putGroups = (
   client: typeof apiClient
 ) =>
   client.put(
-    `/config/api-keys/${family}`,
+    `/config/api-keys/${wireFamily(family)}`,
     groups.map((group) => ({
       ...cleanModelTestFields(family === 'openai-compatibility' ? removeTestModel(group) : group),
       keys: (group.keys as unknown[]).map((key) =>
@@ -474,8 +481,9 @@ const findKeySource = (
 const nextGroupName = (groups: Record<string, unknown>[], family: ProviderFamily) => {
   const names = new Set(groups.map((g) => g.name));
   let number = groups.length + 1;
-  while (names.has(`${family}-${number}`)) number++;
-  return `${family}-${number}`;
+  const wire = wireFamily(family);
+  while (names.has(`${wire}-${number}`)) number++;
+  return `${wire}-${number}`;
 };
 const createKey = async (family: ProviderFamily, config: KeyConfig) => {
   const payload = keySerializer(family)(config);
@@ -526,7 +534,9 @@ function editNativeMember(
     family === 'vertex' ? serializeVertexModelAliases : serializeModelAliases
   );
   // Response metadata belongs to credentials, not arbitrary nested maps such as headers.
+  // The backend indexes keys by auth_index/auth-index; neither is a writable field.
   delete next['auth-index'];
+  delete next['auth_index'];
   return next;
 }
 
@@ -835,6 +845,19 @@ export const providersApi = {
     updateKey('xai', apiKey, baseUrl, config),
   deleteXAIConfig: (apiKey: string, baseUrl?: string, source?: ProviderSource) =>
     deleteKey('xai', apiKey, baseUrl, source),
+  createOpenCodeConfig: (config: ProviderKeyConfig) => createKey('opencode', config),
+  updateOpenCodeConfig: (apiKey: string, baseUrl: string | undefined, config: ProviderKeyConfig) =>
+    updateKey('opencode', apiKey, baseUrl, config),
+  deleteOpenCodeConfig: (apiKey: string, baseUrl?: string, source?: ProviderSource) =>
+    deleteKey('opencode', apiKey, baseUrl, source),
+  createOpenCodeGoConfig: (config: ProviderKeyConfig) => createKey('opencodeGo', config),
+  updateOpenCodeGoConfig: (
+    apiKey: string,
+    baseUrl: string | undefined,
+    config: ProviderKeyConfig
+  ) => updateKey('opencodeGo', apiKey, baseUrl, config),
+  deleteOpenCodeGoConfig: (apiKey: string, baseUrl?: string, source?: ProviderSource) =>
+    deleteKey('opencodeGo', apiKey, baseUrl, source),
   createClaudeConfig: (config: ProviderKeyConfig) => createKey('claude', config),
   updateClaudeConfig: (apiKey: string, baseUrl: string | undefined, config: ProviderKeyConfig) =>
     updateKey('claude', apiKey, baseUrl, config),

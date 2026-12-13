@@ -180,10 +180,14 @@ export function useModelDiscovery(args: UseModelDiscoveryArgs): UseModelDiscover
     proxyUrl,
   ]);
 
-  const reset = useCallback(() => {
+  const invalidatePendingDiscovery = useCallback(() => {
     revision.current++;
-    setState(idle);
   }, []);
+
+  const reset = useCallback(() => {
+    invalidatePendingDiscovery();
+    setState(idle);
+  }, [invalidatePendingDiscovery]);
 
   const inputSignature = useMemo(
     () =>
@@ -219,10 +223,8 @@ export function useModelDiscovery(args: UseModelDiscoveryArgs): UseModelDiscover
 
   useLayoutEffect(() => {
     reset();
-    return () => {
-      revision.current++;
-    };
-  }, [inputSignature, reset]);
+    return invalidatePendingDiscovery;
+  }, [inputSignature, invalidatePendingDiscovery, reset]);
 
   return { available, ...state, fetch, reset };
 }

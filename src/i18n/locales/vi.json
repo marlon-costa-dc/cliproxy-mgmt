@@ -120,7 +120,9 @@
     "plugins": "Plugin",
     "config_management": "Bảng cấu hình",
     "logs": "Trình xem Log",
-    "system_info": "Thông tin Trung tâm Quản lý"
+    "system_info": "Thông tin Trung tâm Quản lý",
+    "plugin_store": "Cửa hàng Plugin",
+    "usage_statistics": "Thống kê sử dụng"
   },
   "nav_groups": {
     "operate": "Vận hành",
@@ -140,7 +142,9 @@
     "plugins": "Cài đặt, cập nhật & cấu hình",
     "logs": "Truy vết yêu cầu",
     "config_management": "Cấu hình gateway",
-    "system_info": "Runtime & chẩn đoán"
+    "system_info": "Runtime & chẩn đoán",
+    "plugin_store": "Khám phá & cài đặt plugin",
+    "usage_statistics": "Lượng yêu cầu và token"
   },
   "dashboard": {
     "hero_verdict_good": "Mọi hệ thống ổn định",
@@ -441,7 +445,8 @@
     "policy_rules_hint": "Các quy tắc tùy chỉnh được ưu tiên theo thứ tự danh sách. Kế thừa hoặc danh sách trống sẽ sử dụng quy tắc kế thừa; điều này không vô hiệu hóa chúng. Mẫu biểu thức chính quy (Regex) dùng cú pháp của Go.",
     "policy_retry_invalid": "Nhập một số nguyên an toàn không âm, hoặc chọn Kế thừa.",
     "policy_aliases_invalid": "Nhập tên model và bí danh không để trống cho mỗi hàng mới hoặc đã chỉnh sửa.",
-    "policy_rules_invalid": "Hoàn thành mỗi quy tắc đã chỉnh sửa với mã trạng thái dương, một hành động và ít nhất một điều kiện khớp không để trống."
+    "policy_rules_invalid": "Hoàn thành mỗi quy tắc đã chỉnh sửa với mã trạng thái dương, một hành động và ít nhất một điều kiện khớp không để trống.",
+    "filter_qoder": "Qoder"
   },
   "antigravity_subscription": {
     "plan_unknown": "Không rõ",
@@ -945,6 +950,38 @@
     "copilot_oauth_status_success": "Xác thực thành công!",
     "copilot_oauth_status_error": "Xác thực thất bại:",
     "copilot_oauth_start_error": "Không thể bắt đầu GitHub Copilot OAuth:",
+    "kilo_oauth_title": "Kilo Code OAuth",
+    "kilo_oauth_button": "Log in with Kilo Code",
+    "kilo_open_link": "Open Link",
+    "kilo_copy_link": "Copy Link",
+    "kilo_oauth_status_waiting": "Waiting for authentication...",
+    "kilo_oauth_status_success": "Authentication successful!",
+    "kilo_oauth_status_error": "Authentication failed:",
+    "kilo_oauth_start_error": "Failed to start Kilo Code OAuth:",
+    "github_oauth_title": "GitHub Copilot OAuth",
+    "github_oauth_button": "Log in with GitHub Copilot",
+    "github_open_link": "Open Link",
+    "github_copy_link": "Copy Link",
+    "github_oauth_status_waiting": "Waiting for authentication...",
+    "github_oauth_status_success": "Authentication successful!",
+    "github_oauth_status_error": "Authentication failed:",
+    "github_oauth_start_error": "Failed to start GitHub Copilot OAuth:",
+    "cursor_oauth_title": "Cursor OAuth",
+    "cursor_oauth_button": "Log in with Cursor",
+    "cursor_open_link": "Open Link",
+    "cursor_copy_link": "Copy Link",
+    "cursor_oauth_status_waiting": "Waiting for authentication...",
+    "cursor_oauth_status_success": "Authentication successful!",
+    "cursor_oauth_status_error": "Authentication failed:",
+    "cursor_oauth_start_error": "Failed to start Cursor OAuth:",
+    "gitlab_oauth_title": "GitLab Duo OAuth",
+    "gitlab_oauth_button": "Log in with GitLab Duo",
+    "gitlab_open_link": "Open Link",
+    "gitlab_copy_link": "Copy Link",
+    "gitlab_oauth_status_waiting": "Waiting for authentication...",
+    "gitlab_oauth_status_success": "Authentication successful!",
+    "gitlab_oauth_status_error": "Authentication failed:",
+    "gitlab_oauth_start_error": "Failed to start GitLab Duo OAuth:",
     "copilot_oauth_polling_error": "Không thể kiểm tra trạng thái xác thực:",
     "meta_oauth_title": "Muse (Meta) OAuth",
     "meta_oauth_button": "Đăng nhập bằng Muse",
@@ -1229,7 +1266,9 @@
           "timeout": "Timeout",
           "stabilize_device": "Ổn định hồ sơ thiết bị",
           "stabilize_device_desc": "Cố định OS/Kiến trúc và ổn định vân tay phần mềm theo từng credential/API key",
-          "beta_features": "Tính năng Beta"
+          "beta_features": "Tính năng Beta",
+          "codex_identity_confuse": "Confuse Codex identity",
+          "codex_identity_confuse_desc": "Spoof the Codex client identity on upstream requests."
         },
         "network": {
           "title": "Cấu hình mạng",
@@ -2086,7 +2125,9 @@
       "fennoAI": "FennoAI",
       "qiniuCloud": "Qiniu Cloud",
       "kimi": "Kimi",
-      "meta": "Muse (Meta)"
+      "meta": "Muse (Meta)",
+      "opencode": "OpenCode Zen",
+      "opencodeGo": "OpenCode Go"
     },
     "table": {
       "metrics": {
@@ -2615,5 +2656,22 @@
     "remove_pattern": "Xóa quy tắc regex dòng {{row}}",
     "move_up": "Chuyển quy tắc regex dòng {{row}} lên",
     "move_down": "Chuyển quy tắc regex dòng {{row}} xuống"
+  },
+  "qoder_quota": {
+    "title": "Quota Qoder",
+    "empty_title": "Chưa có file xác thực Qoder",
+    "empty_desc": "Đăng nhập Qoder để xem quota còn lại.",
+    "idle": "Nhấn để làm mới quota",
+    "loading": "Đang tải quota...",
+    "load_failed": "Không thể tải quota: {{message}}",
+    "empty_data": "Chưa có dữ liệu quota Qoder. Hãy làm mới file xác thực sau khi đồng bộ model Qoder.",
+    "refresh_button": "Làm mới quota",
+    "fetch_all": "Tải tất cả",
+    "usage_label": "Mức sử dụng",
+    "remaining_amount": "Còn lại {{amount}}",
+    "expires_at": "Hết hạn {{time}}",
+    "org_resource_remaining": "Tài nguyên tổ chức còn lại",
+    "quota_exceeded": "Đã vượt quota",
+    "unit_default": "tín dụng"
   }
 }

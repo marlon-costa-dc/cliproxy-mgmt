@@ -2,9 +2,10 @@
 
 ## Project Scope & Structure
 
-This is a React 19 + TypeScript + Vite management frontend for CLI Proxy API, not the proxy itself. For management operations, use the v8 Management API under `/v8/management` and the v8 configuration layout; do not add v0 fallbacks or legacy config adapters. The public model list (`/v1/models`) is not a Management API endpoint. Plugin resources and custom HTTP extensions are exceptions: preserve their backend-declared paths. The one sanctioned v0 touchpoint is `src/services/api/legacyBackendProbe.ts`: after a v8 login 404 it only detects an outdated backend to show a clearer error, and must never supply application data or act as a login fallback.
+This is a React 19 + TypeScript + Vite management frontend for CLI Proxy API, not the proxy itself. For management operations, use the v8 Management API under `/v8/management` and the v8 configuration layout; do not add v0 fallbacks or legacy config adapters. The public model list (`/v1/models`) is not a Management API endpoint. Plugin resources and custom HTTP extensions are exceptions: preserve their backend-declared paths.
 
 - `src/features/`: feature-owned pages, components, hooks, types, and logic. Current features are `dashboard`, `providers`, `authFiles`, `oauth`, `quota`, `config`, `logs`, `plugins`, and `routing`. Prefer this layout for new feature work.
+<<<<<<< HEAD
 - `src/pages/`: remaining route pages outside the feature layout (login, system, and the auth-file OAuth excluded-model/model-alias editors). Follow nearby conventions when modifying these; do not migrate unrelated code.
 - `src/components/`, `src/hooks/`, `src/utils/`: shared UI, hooks, and utilities. Keep feature-specific code within its feature rather than promoting it prematurely.
 - `src/services/api/`: API client, domain endpoints, and backend data normalization. `src/services/storage/`: browser persistence.
@@ -69,3 +70,14 @@ Never commit real management keys, provider credentials, auth files, or other se
 Use Conventional Commits, such as `feat(providers): add a provider` or `fix(auth-files): preserve disabled actions`. Keep changes focused. Pull requests should include a summary, linked issue when applicable, backend version/reproduction details for integration work, UI screenshots or notes when relevant, and verification results.
 
 Maintain shared repository guidance in `AGENTS.md`. When updating it, synchronize the local `CLAUDE.md` to identical content if present; `CLAUDE.md` is currently ignored and untracked, so shared guidance must not depend on it. Keep guidance aligned with source and configuration rather than duplicating long implementation details.
+
+## Fork workflow delta (DataCosmos/ai-hub)
+
+This fork follows [docs/fork-workflow.md](docs/fork-workflow.md): `main` is the stable full line
+(official upstream + preserved plus fork + DataCosmos operations + accepted contributions), kept on
+upstream by the sync job; `plus` preserves the third-party plus fork; `datacosmos/ai-hub` owns
+release/sync operations; `contrib/*` carries upstream-worthy patches; `dc-use` integrates, releases
+stable `v<UPSTREAM_TAG>-dc<N>` builds, and feeds validated lines back into `main`. Do not add
+DataCosmos files to `plus` or `contrib/*`; do not add upstream panel features to
+`datacosmos/ai-hub`. Releases are contract-gated by `CLIPROXY_BACKEND_API_PREFIX`; never publish a
+panel whose `/v8/management` (or `/v0/management`) prefix differs from the deployed backend.

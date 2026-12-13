@@ -26,6 +26,8 @@ import {
   interactionsToResource,
   metaToResource,
   openaiToResource,
+  opencodeToResource,
+  opencodeGoToResource,
   qiniuCloudToResource,
   aiCodeMirrorToResource,
   kimiToResource,
@@ -154,7 +156,7 @@ const buildModelAliases = (
     .filter((m) => m.name);
 
 export const buildProviderKeyConfig = (
-  brand: 'gemini' | 'interactions' | 'codex' | 'meta' | 'xai' | 'claude' | 'vertex',
+  brand: 'gemini' | 'interactions' | 'codex' | 'meta' | 'xai' | 'claude' | 'vertex' | 'opencode' | 'opencodeGo',
   input: ProviderEntryFormInput,
   existing?: ProviderKeyConfig | null
 ): ProviderKeyConfig => {
@@ -517,6 +519,16 @@ export const buildProviderGroups = (config: Config): ProviderGroup[] => {
         break;
       case 'xai':
         resources = (config.xaiApiKeys ?? []).map((item, index) => xaiToResource(item, index));
+        break;
+      case 'opencode':
+        resources = (config.opencodeApiKeys ?? []).map((item, index) =>
+          opencodeToResource(item, index)
+        );
+        break;
+      case 'opencodeGo':
+        resources = (config.opencodeGoApiKeys ?? []).map((item, index) =>
+          opencodeGoToResource(item, index)
+        );
         break;
       case 'claude':
         resources = (config.claudeApiKeys ?? []).reduce<ProviderResource[]>((out, item, index) => {

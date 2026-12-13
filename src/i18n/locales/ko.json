@@ -120,7 +120,9 @@
     "plugins": "플러그인",
     "config_management": "설정 패널",
     "logs": "로그 뷰어",
-    "system_info": "관리 센터 정보"
+    "system_info": "관리 센터 정보",
+    "plugin_store": "플러그인 스토어",
+    "usage_statistics": "사용 통계"
   },
   "nav_groups": {
     "operate": "운영",
@@ -140,7 +142,9 @@
     "plugins": "설치, 업데이트 및 설정",
     "logs": "요청 추적",
     "config_management": "게이트웨이 설정",
-    "system_info": "런타임 및 진단"
+    "system_info": "런타임 및 진단",
+    "plugin_store": "플러그인 탐색 및 설치",
+    "usage_statistics": "요청 및 토큰 사용량"
   },
   "dashboard": {
     "hero_verdict_good": "모든 시스템 정상",
@@ -441,7 +445,8 @@
     "quota_refresh_single": "할당량 새로 고침",
     "quota_refresh_hint": "이 자격 증명의 할당량만 새로 고침합니다",
     "quota_refresh_success": "\"{{name}}\"의 할당량을 새로 고쳤습니다",
-    "quota_refresh_failed": "\"{{name}}\"의 할당량 새로 고침 실패: {{message}}"
+    "quota_refresh_failed": "\"{{name}}\"의 할당량 새로 고침 실패: {{message}}",
+    "filter_qoder": "Qoder"
   },
   "antigravity_subscription": {
     "plan_unknown": "알 수 없음",
@@ -913,6 +918,38 @@
     "copilot_oauth_status_success": "인증에 성공했습니다!",
     "copilot_oauth_status_error": "인증 실패:",
     "copilot_oauth_start_error": "GitHub Copilot OAuth 시작 실패:",
+    "kilo_oauth_title": "Kilo Code OAuth",
+    "kilo_oauth_button": "Log in with Kilo Code",
+    "kilo_open_link": "Open Link",
+    "kilo_copy_link": "Copy Link",
+    "kilo_oauth_status_waiting": "Waiting for authentication...",
+    "kilo_oauth_status_success": "Authentication successful!",
+    "kilo_oauth_status_error": "Authentication failed:",
+    "kilo_oauth_start_error": "Failed to start Kilo Code OAuth:",
+    "github_oauth_title": "GitHub Copilot OAuth",
+    "github_oauth_button": "Log in with GitHub Copilot",
+    "github_open_link": "Open Link",
+    "github_copy_link": "Copy Link",
+    "github_oauth_status_waiting": "Waiting for authentication...",
+    "github_oauth_status_success": "Authentication successful!",
+    "github_oauth_status_error": "Authentication failed:",
+    "github_oauth_start_error": "Failed to start GitHub Copilot OAuth:",
+    "cursor_oauth_title": "Cursor OAuth",
+    "cursor_oauth_button": "Log in with Cursor",
+    "cursor_open_link": "Open Link",
+    "cursor_copy_link": "Copy Link",
+    "cursor_oauth_status_waiting": "Waiting for authentication...",
+    "cursor_oauth_status_success": "Authentication successful!",
+    "cursor_oauth_status_error": "Authentication failed:",
+    "cursor_oauth_start_error": "Failed to start Cursor OAuth:",
+    "gitlab_oauth_title": "GitLab Duo OAuth",
+    "gitlab_oauth_button": "Log in with GitLab Duo",
+    "gitlab_open_link": "Open Link",
+    "gitlab_copy_link": "Copy Link",
+    "gitlab_oauth_status_waiting": "Waiting for authentication...",
+    "gitlab_oauth_status_success": "Authentication successful!",
+    "gitlab_oauth_status_error": "Authentication failed:",
+    "gitlab_oauth_start_error": "Failed to start GitLab Duo OAuth:",
     "copilot_oauth_polling_error": "인증 상태 확인 실패:",
     "meta_oauth_title": "Muse (Meta) OAuth",
     "meta_oauth_button": "Muse로 로그인",
@@ -1484,7 +1521,9 @@
           "timeout": "Timeout",
           "stabilize_device": "기기 프로필 안정화",
           "stabilize_device_desc": "자격 증명/API 키별로 OS/Arch를 고정하고 소프트웨어 지문을 안정화합니다.",
-          "beta_features": "Beta Features"
+          "beta_features": "Beta Features",
+          "codex_identity_confuse": "Confuse Codex identity",
+          "codex_identity_confuse_desc": "Spoof the Codex client identity on upstream requests."
         },
         "network": {
           "title": "네트워크 설정",
@@ -2243,7 +2282,9 @@
       "apikeyFun": "APIKEY.FUN",
       "fennoAI": "FennoAI",
       "qiniuCloud": "Qiniu Cloud",
-      "kimi": "Kimi"
+      "kimi": "Kimi",
+      "opencode": "OpenCode Zen",
+      "opencodeGo": "OpenCode Go"
     },
     "table": {
       "metrics": {
@@ -2615,5 +2656,22 @@
     "remove_pattern": "{{row}}행 정규식 규칙 삭제",
     "move_up": "{{row}}행 정규식 규칙 위로 이동",
     "move_down": "{{row}}행 정규식 규칙 아래로 이동"
+  },
+  "qoder_quota": {
+    "title": "Qoder 할당량",
+    "empty_title": "Qoder 인증 파일 없음",
+    "empty_desc": "남은 할당량을 보려면 Qoder에 로그인하세요.",
+    "idle": "클릭하여 할당량 새로 고침",
+    "loading": "할당량 로드 중...",
+    "load_failed": "할당량 로드 실패: {{message}}",
+    "empty_data": "Qoder 할당량 스냅샷이 없습니다. 모델 동기화 후 인증 파일을 새로 고치세요.",
+    "refresh_button": "할당량 새로 고침",
+    "fetch_all": "모두 가져오기",
+    "usage_label": "사용량",
+    "remaining_amount": "{{amount}} 남음",
+    "expires_at": "만료 {{time}}",
+    "org_resource_remaining": "조직 리소스 잔여량",
+    "quota_exceeded": "할당량 초과",
+    "unit_default": "크레딧"
   }
 }

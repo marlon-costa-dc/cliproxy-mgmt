@@ -120,7 +120,9 @@
     "plugins": "插件",
     "config_management": "設定面板",
     "logs": "記錄",
-    "system_info": "系統資訊"
+    "system_info": "系統資訊",
+    "plugin_store": "插件商店",
+    "usage_statistics": "使用統計"
   },
   "nav_groups": {
     "operate": "運行",
@@ -140,7 +142,9 @@
     "plugins": "安裝、更新與設定",
     "logs": "請求追蹤與排查",
     "config_management": "閘道基礎設定",
-    "system_info": "運行與診斷資訊"
+    "system_info": "運行與診斷資訊",
+    "plugin_store": "探索並安裝插件",
+    "usage_statistics": "請求與 Token 用量"
   },
   "dashboard": {
     "hero_verdict_good": "運行平穩",
@@ -439,7 +443,8 @@
     "quota_refresh_single": "重新整理配額",
     "quota_refresh_hint": "僅重新整理該驗證檔案的配額",
     "quota_refresh_success": "已重新整理「{{name}}」的配額",
-    "quota_refresh_failed": "重新整理「{{name}}」的配額失敗：{{message}}"
+    "quota_refresh_failed": "重新整理「{{name}}」的配額失敗：{{message}}",
+    "filter_qoder": "Qoder"
   },
   "antigravity_subscription": {
     "plan_unknown": "未知",
@@ -906,6 +911,38 @@
     "copilot_oauth_status_success": "驗證成功",
     "copilot_oauth_status_error": "驗證失敗:",
     "copilot_oauth_start_error": "啟動 GitHub Copilot OAuth 失敗:",
+    "kilo_oauth_title": "Kilo Code OAuth",
+    "kilo_oauth_button": "Log in with Kilo Code",
+    "kilo_open_link": "Open Link",
+    "kilo_copy_link": "Copy Link",
+    "kilo_oauth_status_waiting": "Waiting for authentication...",
+    "kilo_oauth_status_success": "Authentication successful!",
+    "kilo_oauth_status_error": "Authentication failed:",
+    "kilo_oauth_start_error": "Failed to start Kilo Code OAuth:",
+    "github_oauth_title": "GitHub Copilot OAuth",
+    "github_oauth_button": "Log in with GitHub Copilot",
+    "github_open_link": "Open Link",
+    "github_copy_link": "Copy Link",
+    "github_oauth_status_waiting": "Waiting for authentication...",
+    "github_oauth_status_success": "Authentication successful!",
+    "github_oauth_status_error": "Authentication failed:",
+    "github_oauth_start_error": "Failed to start GitHub Copilot OAuth:",
+    "cursor_oauth_title": "Cursor OAuth",
+    "cursor_oauth_button": "Log in with Cursor",
+    "cursor_open_link": "Open Link",
+    "cursor_copy_link": "Copy Link",
+    "cursor_oauth_status_waiting": "Waiting for authentication...",
+    "cursor_oauth_status_success": "Authentication successful!",
+    "cursor_oauth_status_error": "Authentication failed:",
+    "cursor_oauth_start_error": "Failed to start Cursor OAuth:",
+    "gitlab_oauth_title": "GitLab Duo OAuth",
+    "gitlab_oauth_button": "Log in with GitLab Duo",
+    "gitlab_open_link": "Open Link",
+    "gitlab_copy_link": "Copy Link",
+    "gitlab_oauth_status_waiting": "Waiting for authentication...",
+    "gitlab_oauth_status_success": "Authentication successful!",
+    "gitlab_oauth_status_error": "Authentication failed:",
+    "gitlab_oauth_start_error": "Failed to start GitLab Duo OAuth:",
     "copilot_oauth_polling_error": "檢查驗證狀態失敗:",
     "meta_oauth_title": "Muse (Meta) OAuth",
     "meta_oauth_button": "使用 Muse 登入",
@@ -1477,7 +1514,9 @@
           "timeout": "Timeout",
           "stabilize_device": "穩定設備指紋",
           "stabilize_device_desc": "固定 OS/Arch，並按憑證/API Key 穩定軟體指紋",
-          "beta_features": "Beta Features"
+          "beta_features": "Beta Features",
+          "codex_identity_confuse": "Confuse Codex identity",
+          "codex_identity_confuse_desc": "Spoof the Codex client identity on upstream requests."
         },
         "network": {
           "title": "網路設定",
@@ -2234,7 +2273,9 @@
       "apikeyFun": "APIKEY.FUN",
       "fennoAI": "FennoAI",
       "qiniuCloud": "七牛雲",
-      "kimi": "Kimi"
+      "kimi": "Kimi",
+      "opencode": "OpenCode Zen",
+      "opencodeGo": "OpenCode Go"
     },
     "table": {
       "metrics": {
@@ -2606,5 +2647,22 @@
     "remove_pattern": "刪除第 {{row}} 列正規規則",
     "move_up": "上移第 {{row}} 列正規規則",
     "move_down": "下移第 {{row}} 列正規規則"
+  },
+  "qoder_quota": {
+    "title": "Qoder 配額",
+    "empty_title": "暫無 Qoder 驗證",
+    "empty_desc": "登入 Qoder 後即可查看剩餘配額。",
+    "idle": "點擊此處重新整理配額",
+    "loading": "正在載入配額...",
+    "load_failed": "配額取得失敗：{{message}}",
+    "empty_data": "暫無 Qoder 配額快照。請在 Qoder 模型同步後重新整理驗證檔案。",
+    "refresh_button": "重新整理配額",
+    "fetch_all": "取得全部",
+    "usage_label": "使用量",
+    "remaining_amount": "剩餘 {{amount}}",
+    "expires_at": "{{time}} 到期",
+    "org_resource_remaining": "組織資源剩餘",
+    "quota_exceeded": "配額已用盡",
+    "unit_default": "credits"
   }
 }

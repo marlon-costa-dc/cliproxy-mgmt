@@ -14,6 +14,7 @@ import i18n from '@/i18n';
 import { CodexQuotaBody } from '@/features/quota/providers/codex/CodexQuotaBody';
 import { ClaudeQuotaBody } from '@/features/quota/providers/claude/ClaudeQuotaBody';
 import { KimiQuotaBody } from '@/features/quota/providers/kimi/KimiQuotaBody';
+import { QoderQuotaBody } from '@/features/quota/providers/qoder/QoderQuotaBody';
 import { AntigravityQuotaBody } from '@/features/quota/providers/antigravity/AntigravityQuotaBody';
 import { PluginQuotaBody } from '@/features/quota/providers/plugin/PluginQuotaBody';
 import { QUOTA_CLASS_KEYS, bindQuotaClasses } from '@/features/quota/types';
@@ -25,6 +26,7 @@ import type {
   CodexQuotaState,
   KimiQuotaState,
   PluginQuotaState,
+  QoderQuotaState,
 } from '@/types';
 
 const classes = bindQuotaClasses(
@@ -265,6 +267,20 @@ describe('ClaudeQuotaBody', () => {
     expect(markup).toContain('08-06 04:00');
     expect(markup).toMatch(/2 hours/);
     expect(markup).toMatch(/4 days/);
+  });
+});
+
+describe('QoderQuotaBody', () => {
+  test('renders exhausted quota with warning severity', () => {
+    const quota: QoderQuotaState = {
+      status: 'success',
+      usage: { used: 100, total: 100, is_quota_exceeded: true },
+    };
+
+    const markup = renderToStaticMarkup(createElement(QoderQuotaBody, { quota, classes }));
+
+    expect(markup).toContain('quotaWarningMessage');
+    expect(markup).toContain('role="alert"');
   });
 });
 
