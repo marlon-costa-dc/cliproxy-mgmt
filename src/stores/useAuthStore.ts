@@ -7,10 +7,10 @@ import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 import type { AuthState, LoginCredentials, ConnectionStatus } from '@/types';
 import { STORAGE_KEY_AUTH } from '@/utils/constants';
-import { isCurrentObfuscated } from '@/utils/encryption';
-import { obfuscatedStorage } from '@/services/storage/secureStorage';
+import { createScopedAuthStorage, getAuthLoginStateStorageKey } from '@/services/storage/secureStorage';
 import { apiClient } from '@/services/api/client';
-import { LegacyBackendError, probeLegacyBackend } from '@/services/api/legacyBackendProbe';
+import { optionalLocalStorage } from '@/services/storage/optionalLocalStorage';
+import { useNotificationStore } from './useNotificationStore';
 import { useConfigStore } from './useConfigStore';
 import { useModelsStore } from './useModelsStore';
 import { useQuotaStore } from './useQuotaStore';
@@ -60,16 +60,13 @@ export const useAuthStore = create<AuthStoreState>()(
         if (restoreSessionPromise) return restoreSessionPromise;
 
         restoreSessionPromise = (async () => {
-          const wasLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
-          const legacyBase =
-            obfuscatedStorage.getItem<string>('apiBase') ||
-            obfuscatedStorage.getItem<string>('apiUrl', { encrypt: true });
+          const detectedBase = detectApiBaseFromLocation();
           const { apiBase, managementKey, rememberPassword } = get();
-          const resolvedBase = normalizeApiBase(
-            apiBase || legacyBase || detectApiBaseFromLocation()
-          );
+          const resolvedBase = normalizeApiBase(apiBase || detectedBase);
           const resolvedKey = managementKey || '';
           const resolvedRememberPassword = rememberPassword;
+          const wasLoggedIn =
+            optionalLocalStorage.getItem(getAuthLoginStateStorageKey(detectedBase)) === 'true';
 
           set({
             apiBase: resolvedBase,
@@ -99,8 +96,8 @@ export const useAuthStore = create<AuthStoreState>()(
       },
 
       hasRestorableSession: () => {
-        if (typeof localStorage === 'undefined') return false;
-        const wasLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+        const wasLoggedIn =
+          optionalLocalStorage.getItem(getAuthLoginStateStorageKey(detectApiBaseFromLocation())) === 'true';
         const { apiBase, managementKey } = get();
         // 与 restoreSession 相同：地址总能回退到当前访问地址，因此只需地址非空的占位判断
         const base = apiBase || detectApiBaseFromLocation();
@@ -112,6 +109,11 @@ export const useAuthStore = create<AuthStoreState>()(
         const apiBase = normalizeApiBase(credentials.apiBase);
         const managementKey = credentials.managementKey.trim();
         const rememberPassword = credentials.rememberPassword ?? get().rememberPassword ?? false;
+
+        // A retry with identical credentials still owns a new attempt (and new response events).
+        apiClient.setConfig({ apiBase, managementKey }, { newSession: true });
+        const attempt = apiClient.getConnectionRevision();
+        const isCurrentAttempt = () => attempt === apiClient.getConnectionRevision();
 
         try {
           set({
@@ -125,26 +127,11 @@ export const useAuthStore = create<AuthStoreState>()(
           useQuotaStore.getState().clearQuotaCache();
           useQuotaStore.getState().clearCodexCreditOverageOperations();
 
-          // 配置 API 客户端
-          apiClient.setConfig({
-            apiBase,
-            managementKey,
-          });
+          // Verify login through the v8 management configuration endpoint.
+          await useConfigStore.getState().fetchConfig(true);
 
-          // 测试连接 - 获取配置。只在 v8 路由不存在时诊断旧版后端。
-          const revision = apiClient.getConnectionRevision();
-          try {
-            await useConfigStore.getState().fetchConfig(true);
-          } catch (error) {
-            if (
-              (error as { status?: number })?.status === 404 &&
-              revision === apiClient.getConnectionRevision() &&
-              (await probeLegacyBackend(apiBase, managementKey)) &&
-              revision === apiClient.getConnectionRevision()
-            ) {
-              throw new LegacyBackendError();
-            }
-            throw error;
+          if (!isCurrentAttempt()) {
+            throw new DOMException('The management connection changed.', 'AbortError');
           }
 
           // 登录成功
@@ -156,12 +143,13 @@ export const useAuthStore = create<AuthStoreState>()(
             connectionStatus: 'connected',
           });
           if (rememberPassword) {
-            localStorage.setItem('isLoggedIn', 'true');
+            optionalLocalStorage.setItem(getAuthLoginStateStorageKey(detectApiBaseFromLocation()), 'true');
           } else {
-            localStorage.removeItem('isLoggedIn');
+            optionalLocalStorage.removeItem(getAuthLoginStateStorageKey(detectApiBaseFromLocation()));
           }
         } catch (error: unknown) {
-          set({ connectionStatus: 'error' });
+          // A current 401 may have synchronously logged out. Preserve its original error.
+          if (isCurrentAttempt()) set({ connectionStatus: 'error' });
           throw error;
         }
       },
@@ -169,7 +157,8 @@ export const useAuthStore = create<AuthStoreState>()(
       // 登出
       logout: () => {
         restoreSessionPromise = null;
-        apiClient.setConfig({ apiBase: '', managementKey: '' });
+        useNotificationStore.getState().clearSession();
+        apiClient.setConfig({ apiBase: '', managementKey: '' }, { newSession: true });
         useConfigStore.getState().clearCache();
         useModelsStore.getState().clearCache();
         useQuotaStore.getState().clearQuotaCache();
@@ -183,7 +172,7 @@ export const useAuthStore = create<AuthStoreState>()(
           supportsPlugin: false,
           connectionStatus: 'disconnected',
         });
-        localStorage.removeItem('isLoggedIn');
+        optionalLocalStorage.removeItem(getAuthLoginStateStorageKey(detectApiBaseFromLocation()));
       },
 
       // 检查认证状态
@@ -232,26 +221,7 @@ export const useAuthStore = create<AuthStoreState>()(
     }),
     {
       name: STORAGE_KEY_AUTH,
-      storage: createJSONStorage(() => ({
-        getItem: (name) => {
-          // Retire all pre-v2 login credentials without decoding or migrating them.
-          localStorage.removeItem('managementKey');
-          const raw = localStorage.getItem(name);
-          if (!raw || !isCurrentObfuscated(raw)) {
-            localStorage.removeItem(name);
-            localStorage.removeItem('isLoggedIn');
-            return null;
-          }
-          const data = obfuscatedStorage.getItem<AuthStoreState>(name);
-          return data ? JSON.stringify(data) : null;
-        },
-        setItem: (name, value) => {
-          obfuscatedStorage.setItem(name, JSON.parse(value));
-        },
-        removeItem: (name) => {
-          obfuscatedStorage.removeItem(name);
-        },
-      })),
+      storage: createJSONStorage(createScopedAuthStorage),
       partialize: (state) => ({
         apiBase: state.apiBase,
         ...(state.rememberPassword ? { managementKey: state.managementKey } : {}),

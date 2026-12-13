@@ -3,6 +3,7 @@ import iconAntigravity from '@/assets/icons/antigravity.svg';
 import iconClaude from '@/assets/icons/claude.svg';
 import iconCodex from '@/assets/icons/codex.svg';
 import iconMeta from '@/assets/icons/meta.svg';
+import iconCopilot from '@/assets/icons/copilot.svg';
 import iconDevin from '@/assets/icons/devin.svg';
 import iconDevinDark from '@/assets/icons/devin-dark.svg';
 import iconGemini from '@/assets/icons/gemini.svg';
@@ -11,12 +12,18 @@ import iconGrokDark from '@/assets/icons/grok-dark.svg';
 import iconIflow from '@/assets/icons/iflow.svg';
 import iconKimiDark from '@/assets/icons/kimi-dark.svg';
 import iconKimiLight from '@/assets/icons/kimi-light.svg';
+import iconQoder from '@/assets/icons/qoder.svg';
+import iconKilo from '@/assets/icons/kilo.svg';
+import iconCursor from '@/assets/icons/cursor.svg';
+import iconGitlab from '@/assets/icons/gitlab.svg';
+import iconGithub from '@/assets/icons/github.svg';
 import iconQwen from '@/assets/icons/qwen.svg';
 import iconVertex from '@/assets/icons/vertex.svg';
 import type { AuthFileItem, ResolvedTheme, ThemeColors } from '@/types';
 import { normalizeOAuthProviderKey } from '@/utils/providerKeys';
 import { parseTimestamp } from '@/utils/timestamp';
 import { TYPE_COLORS } from '@/utils/quota';
+import { fileNeedsRecoverySignIn } from './recoveryValue';
 
 export type { ResolvedTheme, ThemeColors, TypeColorSet } from '@/types';
 export type AuthFileModelItem = {
@@ -30,28 +37,33 @@ export type AuthFileIconAsset = string | { light: string; dark: string };
 export type QuotaProviderType =
   | 'antigravity'
   | 'claude'
+  | 'copilot'
   | 'codex'
   | 'devin'
   | 'kimi'
   | 'meta'
+  | 'qoder'
   | 'plugin'
   | 'xai';
 export type AuthFileQuotaFilter = string | null;
 export type OAuthConfigLoadError = 'loading' | 'unsupported' | 'load' | null;
 
 export const QUOTA_PROVIDER_TYPES = new Set<QuotaProviderType>([
+  'copilot',
   'meta',
   'antigravity',
   'claude',
   'codex',
   'devin',
   'kimi',
+  'qoder',
   'plugin',
   'xai',
 ]);
 
 export const OAUTH_PROVIDER_PRESETS = [
   'meta',
+  'copilot',
   'vertex',
   'aistudio',
   'antigravity',
@@ -73,6 +85,7 @@ export const FALSY_TEXT_VALUES = new Set(['false', '0', 'no', 'n', 'off']);
 export const AUTH_FILE_WEBSOCKET_PROVIDERS = new Set(['codex', 'xai']);
 export const AUTH_FILE_USING_API_PROVIDERS = new Set(['xai']);
 export const AUTH_FILE_MANUAL_REFRESH_PROVIDERS = new Set([
+  'copilot',
   'meta',
   'antigravity',
   'claude',
@@ -90,11 +103,17 @@ export const AUTH_FILE_ICONS: Record<string, AuthFileIconAsset> = {
   claude: iconClaude,
   codex: iconCodex,
   meta: iconMeta,
+  copilot: iconCopilot,
   devin: { light: iconDevin, dark: iconDevinDark },
   gemini: iconGemini,
   xai: { light: iconGrok, dark: iconGrokDark },
   iflow: iconIflow,
   kimi: { light: iconKimiDark, dark: iconKimiLight },
+  qoder: iconQoder,
+  kilo: iconKilo,
+  cursor: iconCursor,
+  gitlab: iconGitlab,
+  github: iconGithub,
   qwen: iconQwen,
   vertex: iconVertex,
 };
@@ -153,7 +172,12 @@ export const hasAuthFileStatusWarning = (file: AuthFileItem): boolean => {
 export const isProblemAuthFile = (file: AuthFileItem): boolean => {
   const status = typeof file.status === 'string' ? file.status.trim().toLowerCase() : '';
   if (file.disabled === true || status === 'disabled') return false;
-  return file.unavailable === true || status === 'error' || hasAuthFileStatusWarning(file);
+  return (
+    fileNeedsRecoverySignIn(file) ||
+    file.unavailable === true ||
+    status === 'error' ||
+    hasAuthFileStatusWarning(file)
+  );
 };
 
 export const getTypeLabel = (t: TFunction, type: string): string => {

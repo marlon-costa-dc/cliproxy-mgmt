@@ -260,6 +260,7 @@ export interface AntigravityQuotaBucket {
 }
 
 export interface AntigravityQuotaState {
+  validation?: { url?: string };
   status: 'idle' | 'loading' | 'success' | 'error';
   groups: AntigravityQuotaGroup[];
   subscription?: AntigravityQuotaSubscription | null;
@@ -343,6 +344,20 @@ export interface DevinQuotaData {
 
 export interface DevinQuotaState extends DevinQuotaData {
   status: 'idle' | 'loading' | 'success' | 'error';
+  error?: string;
+  errorStatus?: number;
+}
+
+/** Premium-request quota observation, never the credential-bearing response. */
+export interface CopilotQuotaData {
+  remaining: number | null;
+  entitlement: number | null;
+  percentRemaining: number;
+}
+
+export interface CopilotQuotaState {
+  status: 'idle' | 'loading' | 'success' | 'error';
+  data?: CopilotQuotaData;
   error?: string;
   errorStatus?: number;
 }
@@ -442,6 +457,27 @@ export interface KimiQuotaState {
   rows: KimiQuotaRow[];
   /** Official user_level_name from /me; absent for unavailable account information. */
   planName?: string | null;
+  error?: string;
+  errorStatus?: number;
+}
+
+export interface QoderUsageSnapshot {
+  used?: number | string;
+  total?: number | string;
+  remaining?: number | string;
+  percentage?: number | string;
+  unit?: string;
+  is_quota_exceeded?: boolean;
+  isQuotaExceeded?: boolean;
+  expires_at?: number | string;
+  expiresAt?: number | string;
+  org_resource_remaining?: number | string;
+  orgResourceRemaining?: number | string;
+}
+
+export interface QoderQuotaState {
+  status: 'idle' | 'loading' | 'success' | 'error';
+  usage?: QoderUsageSnapshot | null;
   error?: string;
   errorStatus?: number;
 }

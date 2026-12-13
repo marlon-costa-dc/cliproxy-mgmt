@@ -21,6 +21,7 @@ export interface QuotaClassMap {
   quotaResetRelativeSoon: string;
   quotaAmount: string;
   quotaMessage: string;
+  quotaWarningMessage: string;
   // Claude extra usage: state stays beside the label in both hosts.
   claudeExtraUsageTitle: string;
   claudeExtraUsageStatus: string;
@@ -44,7 +45,6 @@ export interface QuotaClassMap {
   antigravityQuotaGroup: string;
   antigravityQuotaGroupHeader: string;
   antigravityQuotaGroupTitle: string;
-  antigravityQuotaGroupDescription: string;
   // 水位条（QuotaMeter）
   quotaBar: string;
   quotaBarFill: string;
@@ -64,6 +64,7 @@ export const QUOTA_CLASS_KEYS: readonly (keyof QuotaClassMap)[] = [
   'quotaResetRelativeSoon',
   'quotaAmount',
   'quotaMessage',
+  'quotaWarningMessage',
   'claudeExtraUsageTitle',
   'claudeExtraUsageStatus',
   'codexPlan',
@@ -82,7 +83,6 @@ export const QUOTA_CLASS_KEYS: readonly (keyof QuotaClassMap)[] = [
   'antigravityQuotaGroup',
   'antigravityQuotaGroupHeader',
   'antigravityQuotaGroupTitle',
-  'antigravityQuotaGroupDescription',
   'quotaBar',
   'quotaBarFill',
   'quotaBarFillHigh',

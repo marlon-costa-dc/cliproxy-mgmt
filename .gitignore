@@ -34,3 +34,11 @@ settings.local.json
 *.njsproj
 *.sln
 *.sw?
+
+# Poolside agent harness
+.poolside/
+
+# Gas City
+.gc/tmp/
+.beads/*
+!.beads/identity.toml
